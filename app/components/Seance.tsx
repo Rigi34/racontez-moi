@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect, Dispatch, SetStateAction, ReactNode } from "react";
+import { DEBIT_AUDIO_BPS, doitArreterEnregistrement, finEnregistrementProche } from "@/lib/enregistrement";
 import Link from "next/link";
 import { createClient } from "@/utils/supabase/client";
 import { messageErreurAuth } from "@/lib/auth-erreurs";
@@ -150,6 +151,12 @@ function PanneauEnregistrement({ duree }: { duree: number }) {
         ))}
       </div>
       <p className="font-sans text-sm text-petrole font-medium tabular-nums">{chrono}</p>
+      {finEnregistrementProche(duree) && (
+        <p className="font-sans text-sm text-grege max-w-[320px] mx-auto" role="status">
+          Dans deux minutes environ, l&apos;écoute s&apos;arrêtera d&apos;elle-même. Rien ne sera perdu&nbsp;: vous
+          pourrez reprendre la parole pour continuer.
+        </p>
+      )}
     </div>
   );
 }
@@ -441,6 +448,9 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
   const [silencePhrase, setSilencePhrase] = useState("");
   const [silenceVisible, setSilenceVisible] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
+  const tailleEnregistrementRef = useRef(0);
+  const arretAutomatiqueRef = useRef<() => void>(() => {});
+  const arretDemandeRef = useRef(false);
   const audioChunksRef = useRef<Blob[]>([]);
   const chronoRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -581,10 +591,19 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       audioChunksRef.current = [];
-      const recorder = new MediaRecorder(stream);
+      tailleEnregistrementRef.current = 0;
+      arretDemandeRef.current = false;
+      // Débit réduit (cf. lib/enregistrement.ts) : sans lui, une réponse de
+      // plus de ~4 min 45 dépassait la limite d'envoi de Vercel et se perdait.
+      const recorder = new MediaRecorder(stream, { audioBitsPerSecond: DEBIT_AUDIO_BPS });
 
       recorder.ondataavailable = (e) => {
-        if (e.data.size > 0) audioChunksRef.current.push(e.data);
+        if (e.data.size > 0) {
+          audioChunksRef.current.push(e.data);
+          tailleEnregistrementRef.current += e.data.size;
+          // Filet si le navigateur ignore le débit demandé.
+          if (doitArreterEnregistrement(0, tailleEnregistrementRef.current)) arretAutomatiqueRef.current();
+        }
       };
 
       recorder.onstop = async () => {
@@ -633,11 +652,17 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
         }
       };
 
-      recorder.start();
+      // Morceaux d'une seconde : la taille est suivie pendant l'enregistrement.
+      recorder.start(1000);
       mediaRecorderRef.current = recorder;
       setIsRecording(true);
       setDureeEnregistrement(0);
-      chronoRef.current = setInterval(() => setDureeEnregistrement((d) => d + 1), 1000);
+      let secondes = 0;
+      chronoRef.current = setInterval(() => {
+        secondes += 1;
+        setDureeEnregistrement(secondes);
+        if (doitArreterEnregistrement(secondes, tailleEnregistrementRef.current)) arretAutomatiqueRef.current();
+      }, 1000);
       jouerCarillon(CARILLON_DEBUT);
     } catch (e) {
       // Messages pensés pour un public âgé (17/10/2026) : dire quoi faire, et
@@ -665,6 +690,16 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
       jouerCarillon(CARILLON_FIN);
     }, PROLONGATION_ENREGISTREMENT_MS);
   }, []);
+
+  // Arrêt automatique à 15 minutes ou près de la limite d'envoi (29/11/2026) :
+  // même chemin que « J'ai fini de répondre », la réponse est transcrite.
+  useEffect(() => {
+    arretAutomatiqueRef.current = () => {
+      if (arretDemandeRef.current || mediaRecorderRef.current?.state !== "recording") return;
+      arretDemandeRef.current = true;
+      stopVoice();
+    };
+  }, [stopVoice]);
 
   const reprendreSeance = () => {
     setEcrireForce(false);
