@@ -621,8 +621,8 @@ function EncartEcoute() {
           ))}
         </ul>
         <p className="mt-4 font-sans text-sm">
-          <Link href="/fonctionnement" className={lienDiscret}>
-            Comment ça marche, en deux minutes
+          <Link href="/fonctionnement#video" className={lienDiscret}>
+            Comment ça marche, en vidéo (4 minutes)
           </Link>
         </p>
       </div>

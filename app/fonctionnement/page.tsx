@@ -3,6 +3,7 @@ import Link from "next/link";
 import FAQAccordion from "../components/FAQAccordion";
 import { voixChoisieActive } from "@/lib/voix";
 import FondVivant from "@/app/components/FondVivant";
+import VideoCommentCaMarche from "@/app/components/VideoCommentCaMarche";
 import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule } from "@/lib/promesses";
 
 export const metadata: Metadata = {
@@ -212,6 +213,13 @@ export default function Fonctionnement() {
           <h1 className="font-display font-normal text-4xl md:text-5xl text-encre mb-16 leading-[1.2]">
             Comment fonctionne <em className="italic text-ambre-texte">Racontez-moi</em>
           </h1>
+
+          {/* Vidéo « Comment ça marche » (30/11/2026) : tout le parcours en
+              moins de quatre minutes, avant le détail écrit. Un peu plus large
+              que la colonne de texte sur ordinateur. */}
+          <section id="video" aria-label="Comment ça marche, en vidéo" className="mb-16 md:-mx-20 scroll-mt-6">
+            <VideoCommentCaMarche />
+          </section>
 
           {/* Paragraphe d'ouverture — prose, pas des questions-réponses */}
           <div className="space-y-7 font-serif text-lg leading-[1.85] text-encre mb-16">
