@@ -2,6 +2,11 @@
 title: "Qu'offrir à ses parents quand ils ont déjà tout ?"
 date: 2026-12-01
 description: "Vos parents disent « on a tout » ? Ce que disent deux études sur les cadeaux, une grille en quatre questions, et l'idée d'offrir une histoire plutôt qu'un objet."
+video:
+  youtube: "K77kURwQMDA"
+  duree: "PT4M8S"
+  date: "2026-12-02"
+  vignette: "/blog/qu-offrir-a-ses-parents-quand-ils-ont-deja-tout.jpg"
 ---
 
 # Qu'offrir à ses parents quand ils ont déjà tout ?
