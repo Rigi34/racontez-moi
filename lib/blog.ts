@@ -109,7 +109,8 @@ export function donneesStructurees(post: BlogPost): object[] {
     name: post.title,
     description: post.description,
     thumbnailUrl: [`${SITE}${v.vignette}`],
-    uploadDate: v.date,
+    // Google veut une date-heure avec fuseau : midi UTC garde le même jour en France toute l'année.
+    uploadDate: `${v.date}T12:00:00+00:00`,
     duration: v.duree,
     embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}`,
     url: `https://www.youtube.com/watch?v=${v.youtube}`,
