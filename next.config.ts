@@ -22,6 +22,13 @@ const nextConfig: NextConfig = {
         destination: "https://racontez-moi.com/:path*",
         permanent: true,
       },
+      // Article Q1 retiré du blog le 04/12/2026 (décision de Régis : il ne
+      // remplissait pas son rôle). Les anciens liens mènent à l'article le plus proche.
+      {
+        source: "/blog/quelles-questions-poser-a-vos-parents-pendant-les-fetes",
+        destination: "/blog/qu-offrir-a-ses-parents-quand-ils-ont-deja-tout",
+        permanent: true,
+      },
     ];
   },
   // En-têtes de sécurité sur toutes les réponses (A-2026-10-16-01,
