@@ -86,7 +86,7 @@ export default function Manifeste() {
             </p>
 
             <p>
-              Le résultat n&apos;est jamais un texte généré. C&apos;est un livre fait de vos
+              Le résultat n&apos;est jamais un texte inventé. C&apos;est un livre fait de vos
               mots, à votre rythme, qui vous ressemble&nbsp;— parce que c&apos;est vous qui
               l&apos;avez raconté.
             </p>
