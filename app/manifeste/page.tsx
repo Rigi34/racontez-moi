@@ -59,11 +59,10 @@ export default function Manifeste() {
             <p>
               Personne ne se raconte seul. Un souvenir a besoin d&apos;une question pour
               remonter, d&apos;une écoute pour se déployer, d&apos;une relance pour aller
-              plus loin qu&apos;un résumé poli. Vos proches le savent, et c&apos;est bien
-              pour cela qu&apos;ils n&apos;insistent jamais&nbsp;: ils savent qu&apos;ils
-              n&apos;ont ni le temps ni la patience nécessaires pour tenir ce rôle dans la
-              durée&nbsp;— et vous le savez aussi, de l&apos;autre côté, ce qui vous retient
-              souvent de le leur demander.
+              plus loin qu&apos;un résumé poli. Vos proches le savent, et c&apos;est pour cela
+              qu&apos;ils n&apos;insistent jamais. Tenir ce rôle dans la durée demande un
+              temps et une patience qu&apos;ils n&apos;ont pas. Vous le savez aussi. Et
+              c&apos;est souvent ce qui vous retient de le leur demander.
             </p>
 
             <p>
@@ -77,9 +76,9 @@ export default function Manifeste() {
             </p>
 
             <p>
-              Ce besoin n&apos;est pas nouveau, et il n&apos;est pas propre à un âge en
-              particulier&nbsp;— mais il se fait sentir avec une force particulière à
-              mesure que le temps s&apos;accumule. Regarder sa vie et vouloir la mettre
+              Ce besoin n&apos;est pas nouveau. Il n&apos;appartient à aucun âge en
+              particulier. Mais il se fait sentir plus fort à mesure que les années
+              passent. Regarder sa vie et vouloir la mettre
               en ordre n&apos;est ni un caprice ni un signe de repli&nbsp;: c&apos;est
               une étape reconnue, documentée, presque universelle. Ce qui manque
               n&apos;est jamais le désir de comprendre ce qu&apos;on a vécu&nbsp;—

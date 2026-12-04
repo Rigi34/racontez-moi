@@ -224,11 +224,12 @@ export default function Fonctionnement() {
           {/* Paragraphe d'ouverture — prose, pas des questions-réponses */}
           <div className="space-y-7 font-serif text-lg leading-[1.85] text-encre mb-16">
             <p>
-              Une séance dure en général {DUREE_SEANCE}, davantage si le souvenir le demande — pas parce qu&apos;un chronomètre l&apos;impose, mais
-              parce que c&apos;est le format qui laisse le temps de vraiment raconter sans jamais épuiser
-              l&apos;attention. Le rythme, lui, s&apos;ajuste plutôt que d&apos;imposer une durée totale
-              fixe&nbsp;: personne ne sait à l&apos;avance combien de séances il faudra pour raconter une vie,
-              alors nous ne vous demandons pas de le deviner avant même d&apos;avoir commencé.
+              Une séance dure en général {DUREE_SEANCE}, davantage si le souvenir le demande. Aucun
+              chronomètre ne l&apos;impose&nbsp;: c&apos;est simplement le format qui laisse le temps de
+              vraiment raconter, sans jamais épuiser l&apos;attention. Le rythme, lui, s&apos;ajuste. Il
+              n&apos;y a pas de durée totale fixe&nbsp;: personne ne sait à l&apos;avance combien de séances
+              il faudra pour raconter une vie. Alors nous ne vous demandons pas de le deviner avant même
+              d&apos;avoir commencé.
             </p>
             <p>
               Un silence n&apos;est jamais interrompu. Chercher ses mots, s&apos;arrêter pour se souvenir,
@@ -331,9 +332,9 @@ export default function Fonctionnement() {
             </p>
             <p>
               Choisissez un moment où vous vous sentez tranquille, pas juste après une contrariété. Le matin
-              ou le soir&nbsp;: les deux ont leurs partisans (la mémoire se consolide pendant le sommeil,
-              mais l&apos;esprit est aussi plus disponible au réveil)&nbsp;— à vous de voir ce qui vous
-              convient, il n&apos;y a pas de bon moment universel.
+              ou le soir&nbsp;? Les deux ont leurs partisans. La mémoire se consolide pendant le sommeil,
+              mais l&apos;esprit est aussi plus disponible au réveil. À vous de voir ce qui vous convient&nbsp;:
+              il n&apos;y a pas de bon moment universel.
             </p>
             <p>
               Une astuce qui aide beaucoup&nbsp;: gardez à portée de main une photo, un objet ou une musique
