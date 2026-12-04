@@ -2,6 +2,11 @@
 title: "Un livre de souvenirs écrit avec l'IA : leurs mots, ou une imitation ?"
 date: 2026-12-04
 description: "L'IA sait imiter une voix et un style. Pour un livre de souvenirs, trois façons de s'en servir, trois questions pour choisir, et ce qui se passe vraiment chez Racontez-moi."
+video:
+  youtube: "LSUc34TmThQ"
+  duree: "PT4M20S"
+  date: "2026-12-04"
+  vignette: "/blog/livre-de-souvenirs-ia-leurs-mots-ou-une-imitation.jpg"
 ---
 
 # Un livre de souvenirs écrit avec l'IA : leurs mots, ou une imitation ?
