@@ -157,7 +157,7 @@ Inutile de tout transcrire. L'essentiel est que l'histoire existe quelque part e
 
 Souvent, une seule soirée ne suffit pas. Une histoire en réveille une autre, et l'on se dit qu'il faudrait reprendre le fil, un jour, plus calmement.
 
-C'est précisément ce que permet [Racontez-moi](/). La personne raconte à la voix, depuis son téléphone, à son rythme : un interlocuteur, une intelligence artificielle, lui pose des questions de ce genre, relance sur les détails, et compose le récit séance après séance. À la fin, un livre imprimé et relié, que l'on peut garder, relire et transmettre. La [première séance est offerte](/fonctionnement), sans compte ni carte bancaire.
+C'est précisément ce que permet [Racontez-moi](/). La personne raconte à voix haute, depuis son téléphone, à son rythme. Un interlocuteur, une intelligence artificielle, lui pose des questions de ce genre. Il relance sur les détails, et compose le récit séance après séance. À la fin, un livre imprimé et relié, que l'on peut garder, relire et transmettre. La [première séance est offerte](/fonctionnement), sans compte ni carte bancaire.
 
 Et si vous cherchez un cadeau pour vos parents, le livre de leur vie se [glisse sous le sapin](/offrir) : vous l'offrez, et c'est eux qui racontent.
 

@@ -13,9 +13,9 @@ video:
 
 Chaque année, la même conversation. « Qu'est-ce qui vous ferait plaisir, pour Noël ? » Et chaque année, la même réponse : « Rien, on a tout. Ne vous embêtez pas. »
 
-Le pire, c'est qu'ils ont raison. La maison est équipée depuis longtemps, les placards sont pleins, et le beau vase de l'an dernier attend sur une étagère qu'on lui trouve une place. Offrir encore un objet, c'est souvent offrir un objet de plus.
+Le pire, c'est qu'ils ont raison. La maison est équipée depuis longtemps. Les placards sont pleins. Et le beau vase de l'an dernier attend toujours, sur une étagère, qu'on lui trouve une place. Offrir encore un objet, c'est souvent offrir un objet de plus.
 
-Il existe pourtant des cadeaux qui ne s'ajoutent pas aux autres. Voici ce que disent les recherches sur le sujet, une grille simple pour les reconnaître, et une idée que l'on oublie souvent : offrir une histoire, la leur.
+Il existe pourtant des cadeaux qui ne s'ajoutent pas aux autres. Voyons ce qu'en disent les recherches, puis une grille simple pour les reconnaître. Et une idée qu'on oublie souvent : leur offrir une histoire, la leur.
 
 ## « On a tout » : ce que la phrase veut souvent dire
 
@@ -23,19 +23,19 @@ Quand des parents disent qu'ils ont tout, ils ne disent pas toujours qu'ils ne v
 
 - **Pas d'encombrement.** Passé un certain âge, on cherche souvent à alléger la maison plutôt qu'à la remplir.
 - **Pas de dépense pour eux.** Certains parents sont gênés qu'on dépense de l'argent pour eux, surtout pour une chose dont ils n'ont pas besoin.
-- **Du temps, s'il vous plaît.** Ce qu'ils ne peuvent pas s'acheter, c'est la présence, l'attention, le sentiment de compter. Un guide de cadeaux consacré aux grands-parents le dit à sa façon : les objets dont ils se servent, ils les ont déjà ; ce qui leur manque, c'est davantage de petits-enfants dans leur quotidien.
+- **Du temps, s'il vous plaît.** Ce qu'ils ne peuvent pas s'acheter, c'est la présence, l'attention, le sentiment de compter. Un guide de cadeaux pour grands-parents le dit à sa façon. Les objets dont ils se servent, ils les ont déjà. Ce qui leur manque, c'est davantage de petits-enfants dans leur quotidien.
 
 ## Ce que disent les recherches
 
 Deux travaux de psychologie reviennent souvent quand on parle de cadeaux. Ils ne portent pas sur vos parents, mais ils éclairent le choix.
 
-Le premier, de Leaf Van Boven et Thomas Gilovich, date de 2003. Les chercheurs ont interrogé des adultes américains sur leurs achats : les personnes interrogées disaient plus souvent qu'une expérience les avait rendues plus heureuses qu'un objet. Attention, il s'agit d'achats que l'on fait pour soi, pas de cadeaux.
+Le premier, de Leaf Van Boven et Thomas Gilovich, date de 2003. Ils ont interrogé des adultes américains sur leurs achats. Ces personnes disaient plus souvent qu'une expérience les avait rendues plus heureuses qu'un objet. Attention, il s'agit d'achats que l'on fait pour soi, pas de cadeaux.
 
-Le second, de Cindy Chan et Cassie Mogilner, date de 2017 et regarde justement des cadeaux, dans de vraies relations, à travers quatre études. Résultat : du point de vue de celui qui reçoit, un cadeau que l'on vit, comme une sortie ou un spectacle, renforce davantage la relation qu'un objet que l'on garde. Et cela, que celui qui offre soit là ou non au moment de le vivre. L'explication avancée : on éprouve des émotions plus fortes en vivant quelque chose qu'en possédant quelque chose.
+Le second, de Cindy Chan et Cassie Mogilner, date de 2017 et regarde justement des cadeaux, dans de vraies relations, à travers quatre études. Résultat : du point de vue de celui qui reçoit, un cadeau que l'on vit (une sortie, un spectacle) renforce davantage la relation qu'un objet que l'on garde. Et cela, que celui qui offre soit là ou non au moment de le vivre. L'explication avancée : on éprouve des émotions plus fortes en vivant quelque chose qu'en possédant quelque chose.
 
 Deux nuances comptent. D'abord, les personnes ne disaient pas aimer moins les objets : ce qui change, c'est le lien, pas le plaisir de recevoir. Et les auteures relèvent qu'un objet très chargé d'émotion peut lui aussi rapprocher. Ensuite, ces études portent sur des sorties, des spectacles, des voyages, pas sur des récits de vie. Nous en tirons une piste, pas une preuve.
 
-Les guides d'achat de fin d'année vont souvent dans le même sens. Celui d'Info.fr, par exemple, conseille aux parents « qui ont tout » de privilégier les expériences et les attentions qui ont du sens plutôt qu'un objet de plus.
+Les guides d'achat de fin d'année vont souvent dans le même sens. Celui d'Info.fr, par exemple, donne ce conseil pour les parents « qui ont tout » : privilégier les expériences et les attentions qui ont du sens, plutôt qu'un objet de plus.
 
 ## Trois familles de cadeaux qui ne s'accumulent pas
 
@@ -51,7 +51,7 @@ Les deux premières familles sont de très bons choix, qui font plaisir sans enc
 
 ## La grille : quatre questions avant d'acheter
 
-Avant de choisir, posez-vous ces quatre questions. Ce n'est pas une science, c'est une règle de bon sens : un cadeau qui obtient au moins trois « oui » mérite d'être pris au sérieux.
+Avant de choisir, posez-vous ces quatre questions. Ce n'est pas une science, juste du bon sens. Un cadeau qui obtient au moins trois « oui » mérite d'être pris au sérieux.
 
 1. **Est-ce qu'il ne prend pas de place ?** Ou, s'il en prend, est-ce qu'il en mérite une ?
 2. **Est-ce qu'il donnera lieu à un moment partagé, pendant ou après ?** Un cadeau qui crée un moment à deux, ou en famille, vaut souvent plus que celui qu'on déballe seul.
@@ -74,9 +74,9 @@ Pour ne pas rester devant la page blanche, voici quelques pistes, à adapter à 
 
 ## Offrir une histoire : de quoi parle-t-on ?
 
-Une précision d'abord : nous tenons ce blog, et nous proposons un service qui fait précisément cela. Il n'est présenté qu'à la fin, pour que vous lisiez ce qui précède comme un simple conseil, et décidiez ensuite.
+Vous vous en doutez peut-être : nous proposons nous-mêmes un service de ce genre. Nous le présentons seulement à la fin. Lisez donc ce qui suit comme un simple conseil, et décidez ensuite.
 
-Parmi les cadeaux qui se créent, il en est un qui répond à beaucoup de ces questions : offrir à ses parents l'occasion de raconter leur vie, et d'en garder une trace.
+Parmi les cadeaux qui se créent, l'un d'eux répond à beaucoup de ces questions : offrir à vos parents l'occasion de raconter leur vie, et d'en garder une trace.
 
 Leur enfance, la maison où ils ont grandi, leur premier travail, la façon dont ils se sont rencontrés, les années que vous n'avez pas connues. Tout cela existe dans leur mémoire, et nulle part ailleurs. Ce n'est écrit dans aucun album, et c'est pourtant ce que l'on aimerait, plus tard, avoir demandé.
 
@@ -84,9 +84,9 @@ Il y a plusieurs façons de l'offrir, et aucune n'est parfaite pour tout le mond
 
 - **Un carnet de souvenirs à remplir.** Abordable, intime, et l'on garde la main. Mais il demande d'écrire, seul, page après page. Cela convient à ceux qui aiment écrire ; les autres le rangent parfois avec les bonnes intentions.
 - **Un biographe, ou un écrivain public.** Une personne vient, écoute, puis écrit. C'est un vrai métier, avec un vrai savoir-faire, un vrai échange humain, et un prix à la hauteur du temps passé.
-- **Une conversation guidée.** Quelqu'un pose les questions, une à une, et la personne répond simplement, à voix haute. Les réponses deviennent ensuite un texte, puis un livre. Dans certains services, dont le nôtre, l'interlocuteur est une intelligence artificielle : cela convient à ceux qui parlent plus facilement sans témoin, moins à ceux qui préfèrent une vraie personne en face.
+- **Une conversation guidée.** Quelqu'un pose les questions, une à une, et la personne répond simplement, à voix haute. Les réponses deviennent ensuite un texte, puis un livre. Dans certains services, dont le nôtre, l'interlocuteur est une intelligence artificielle. Cela convient à ceux qui parlent plus facilement sans témoin. Moins à ceux qui préfèrent une vraie personne en face.
 
-Le point commun des bonnes solutions : la personne n'a pas à « faire ses mémoires ». Elle raconte, et c'est tout. Et si vos parents n'aiment pas parler d'eux, ou si l'idée les met mal à l'aise, passez votre chemin : un cadeau qui demande quelque chose à celui qui le reçoit doit rester une proposition, jamais une obligation.
+Le point commun des bonnes solutions : la personne n'a pas à « faire ses mémoires ». Elle raconte, et c'est tout. Et si vos parents n'aiment pas parler d'eux, si l'idée les met mal à l'aise, passez votre chemin. Un cadeau qui demande quelque chose à celui qui le reçoit doit rester une proposition. Jamais une obligation.
 
 ## Comment l'offrir sans que ça ressemble à un devoir
 
@@ -96,17 +96,17 @@ Un cadeau de ce genre se joue autant dans la façon de l'offrir que dans le cade
 - **Proposez la première fois ensemble.** S'asseoir à côté, écouter la première question, rire de la première réponse. Ensuite, la personne continue seule, à son rythme.
 - **Ne demandez pas à tout lire au fur et à mesure.** Leurs souvenirs leur appartiennent. Certains auront envie de partager tout de suite, d'autres préféreront garder la surprise pour le livre.
 - **Laissez de la place au « je ne sais pas ».** Une question qui ne parle pas, on la passe. Une histoire qui ne vient pas aujourd'hui viendra peut-être la semaine suivante.
-- **Acceptez un non.** Un refus poli aujourd'hui n'est pas un refus pour toujours, et il vaut mieux un autre cadeau que la gêne d'un cadeau imposé.
+- **Acceptez un non.** Un refus poli aujourd'hui n'est pas un refus pour toujours. Et mieux vaut un autre cadeau que la gêne d'un cadeau imposé.
 
 ## Et si vous vous y prenez au dernier moment ?
 
-C'est le défaut des cadeaux qui se créent : on ne peut pas les emballer. La bonne nouvelle, c'est qu'ils se donnent très bien sous la forme d'une carte ou d'un certificat, à glisser sous le sapin ou à envoyer par message à des parents qui habitent loin. Ce que vous offrez ce soir-là, c'est une promesse. Le cadeau, lui, commence le lendemain.
+C'est le défaut des cadeaux qui se créent : on ne peut pas les emballer. Bonne nouvelle : ils se donnent très bien sous forme de carte ou de certificat. Une carte à glisser sous le sapin, ou un message à envoyer à des parents qui habitent loin. Ce que vous offrez ce soir-là, c'est une promesse. Le cadeau, lui, commence le lendemain.
 
 ## Racontez-moi, si l'idée vous parle
 
 C'est l'idée de Racontez-moi : offrir à vos parents quelqu'un qui leur pose les questions. Cet interlocuteur est une intelligence artificielle. Ils répondent à voix haute, chez eux, une dizaine de minutes par séance, deux à trois fois par semaine, pendant environ six mois. Leurs mots deviennent des souvenirs écrits, qu'ils relisent et corrigent, puis un livre relié, livré chez eux, en France.
 
-Le certificat arrive aussitôt après le paiement, même un 24 décembre au soir. C'est 155 €, tout compris, livre relié inclus. Et si le cadeau ne convient pas, vous êtes remboursé intégralement, sans justification : tant que le code n'a pas été activé, puis pendant les 30 jours qui suivent son activation (sauf si le livre a déjà été validé pour l'impression). [Découvrir le Cadeau Mémoire](/offrir)
+Le certificat arrive aussitôt après le paiement, même un 24 décembre au soir. C'est 155 €, tout compris, livre relié inclus. Et si le cadeau ne convient pas, vous êtes remboursé intégralement, sans justification. C'est possible tant que le code n'a pas été activé, puis pendant les 30 jours qui suivent son activation (sauf si le livre a déjà été validé pour l'impression). [Découvrir le Cadeau Mémoire](/offrir)
 
 > **Pour les fêtes : −20 % avec le code RACONTEZ20**, valable jusqu'au 31 janvier, pour vous ou à offrir. [Offrir Racontez-moi](/offrir)
 
