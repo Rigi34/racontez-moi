@@ -75,9 +75,9 @@ export default function OffrirPage() {
           </h2>
           <div className="space-y-6 font-serif text-lg leading-[1.85] text-encre">
             <p>
-              Vos parents ne racontent pas spontanément, non pas parce qu&apos;ils
-              n&apos;ont rien à dire — mais parce que personne, jamais, ne le leur a
-              vraiment demandé. Demander à voix haute passerait presque pour de la
+              Vos parents ne racontent pas d&apos;eux-mêmes. Ce n&apos;est pas
+              qu&apos;ils n&apos;ont rien à dire. C&apos;est que personne, jamais, ne le
+              leur a vraiment demandé. Demander à voix haute passerait presque pour de la
               curiosité déplacée, ou pire, pour annoncer une mauvaise nouvelle. Alors
               chacun attend que l&apos;autre fasse le premier pas, et personne ne le
               fait.
