@@ -43,6 +43,7 @@ describe("donneesStructurees", () => {
     expect(d[1].embedUrl).toBe("https://www.youtube-nocookie.com/embed/abcdefghijk");
     expect(d[1].thumbnailUrl).toEqual(["https://racontez-moi.com/blog/s.jpg"]);
     expect(d[1].duration).toBe("PT4M13S");
+    expect(d[1].uploadDate).toBe("2026-11-24T12:00:00+00:00");
   });
 });
 
