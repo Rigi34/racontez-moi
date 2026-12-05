@@ -71,7 +71,7 @@ Racontez-moi est l'un de ces services. Alors nous passons notre propre outil à 
 - les hésitations et les aspérités de la parole sont gardées, parce que ce sont elles qui font le style ;
 - si la matière est mince, le texte reste court. Il n'est **jamais allongé en inventant**, et s'il n'y a pas de souvenir dans la réponse, rien n'est écrit.
 
-**Après**, il y a la relecture, et c'est elle le vrai garde-fou, car une consigne n'est pas une garantie. Chaque passage est présenté à votre parent, qui peut répondre « Ça me ressemble » ou « À revoir ». Il peut aussi corriger le texte lui-même, demander une nouvelle composition en disant ce qui ne va pas (sans que rien d'inventé ne s'y ajoute), ou retrouver une version précédente. Rien n'est définitif sans lui.
+**Après**, il y a la relecture, et c'est elle le vrai garde-fou, car une consigne n'est pas une garantie. Chaque souvenir composé est relu par votre parent. Il peut corriger le texte lui-même, demander une nouvelle composition en disant ce qui ne va pas (sans que rien d'inventé ne s'y ajoute), retrouver une version précédente, ou retirer le souvenir du livre. Rien n'est définitif sans lui.
 
 **Et la voix ?** Racontez-moi ne fabrique jamais de fausse voix : aucune imitation, aucun clonage. À la fin d'une séance, votre parent peut, s'il le souhaite, garder **un vrai extrait** de sa réponse. Dans le livre imprimé, un petit QR code sous le passage permet alors de l'« écouter de vive voix ». Sans son accord explicite, l'audio n'est pas conservé, et il peut supprimer cet extrait à tout moment.
 
