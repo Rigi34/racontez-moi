@@ -359,3 +359,11 @@ body {
   .btn-icone-souffle { animation: none; }
   .rec-dot { animation: none; }
 }
+
+/* Touche « fêtes » (05/12/2026) : scintillement très doux des trois étoiles
+   de l'ornement (app/components/TouchesFetes.tsx). À retirer avec l'offre. */
+@keyframes scintille-fetes { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.etoile-fetes { animation: scintille-fetes 3.2s ease-in-out infinite; }
+.etoile-fetes--2 { animation-delay: 1.1s; }
+.etoile-fetes--3 { animation-delay: 2.2s; }
+@media (prefers-reduced-motion: reduce) { .etoile-fetes { animation: none; } }

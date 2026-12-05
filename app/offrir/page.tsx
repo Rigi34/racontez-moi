@@ -6,6 +6,7 @@ import BarreCTAMobile from "../components/BarreCTAMobile";
 import { ListeCompris } from "../components/OffreParcours";
 import FondVivant from "@/app/components/FondVivant";
 import { DUREE_SEANCE, RYTHME_SEANCES, DUREE_PARCOURS, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
+import { OrnementFetes, PhraseFetes } from "@/app/components/TouchesFetes";
 
 export const metadata: Metadata = {
   title: "Cadeau Mémoire — Racontez-moi",
@@ -212,6 +213,8 @@ export default function OffrirPage() {
             <p className="font-sans text-grege text-base mb-6">
               Entretiens illimités · Manuscrit en PDF et ebook · Livre imprimé et relié couleur inclus
             </p>
+            <OrnementFetes className="mb-3" />
+            <PhraseFetes texte="À glisser sous le sapin, même le 24 au soir : le certificat arrive aussitôt." className="text-base text-ambre-texte mb-4" />
             <p className="font-display text-4xl text-encre mb-1">
               {PRIX}
             </p>

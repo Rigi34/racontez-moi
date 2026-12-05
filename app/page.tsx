@@ -6,6 +6,7 @@ import FAQAccordion from "./components/FAQAccordion";
 import EnTeteSite from "./components/EnTeteSite";
 import BarreCTAMobile from "./components/BarreCTAMobile";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "./components/EmplacementPreuve";
+import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
 import { SectionDeLaVoixAuLivre, SectionVotreLivre, VisuelLivre } from "./components/livre/PresentationLivre";
 import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
@@ -472,6 +473,8 @@ export default function Home() {
         </div>
         <div className="relative max-w-4xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
+            <OrnementFetes className="mb-5" />
+            <PhraseFetes texte="Autour de la table des fêtes, les histoires reviennent." className="text-lg text-ambre-doux mb-6" />
             <p className="font-display text-6xl md:text-7xl font-normal">{PRIX}</p>
             <p className="font-sans text-sm uppercase tracking-widest text-ambre mt-3">{OFFRE_LANCEMENT}</p>
             <p className="font-display text-xl md:text-2xl mt-4 text-balance">
