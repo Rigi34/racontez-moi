@@ -4,7 +4,7 @@ import FAQAccordion from "../components/FAQAccordion";
 import { voixChoisieActive } from "@/lib/voix";
 import FondVivant from "@/app/components/FondVivant";
 import VideoCommentCaMarche from "@/app/components/VideoCommentCaMarche";
-import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule } from "@/lib/promesses";
+import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX } from "@/lib/promesses";
 
 export const metadata: Metadata = {
   title: "Comment fonctionne Racontez-moi",
@@ -169,7 +169,7 @@ const FAQ_FONCTIONNEMENT = [
   {
     question: "Le prix dépend-il du nombre de pages ou de photos de mon livre ?",
     reponse:
-      "Non, jamais. 155€ couvre les séances illimitées, le manuscrit en PDF et ebook, et le livre imprimé relié couleur — quelle que soit la longueur finale de votre récit. C'est un choix délibéré : beaucoup de services équivalents révèlent un supplément après coup selon le nombre de pages, ce qui pose particulièrement problème pour un achat-cadeau (l'offrant ne connaît pas le prix final). Ici, le prix annoncé au départ est le seul que vous paierez.",
+      `Non, jamais. ${PRIX} couvre les séances illimitées, le manuscrit en PDF et ebook, et le livre imprimé relié couleur — quelle que soit la longueur finale de votre récit. C'est un choix délibéré : beaucoup de services équivalents révèlent un supplément après coup selon le nombre de pages, ce qui pose particulièrement problème pour un achat-cadeau (l'offrant ne connaît pas le prix final). Ici, le prix annoncé au départ est le seul que vous paierez.`,
   },
   {
     question: "Pourquoi des séances courtes et fréquentes plutôt que de longues séances espacées ?",

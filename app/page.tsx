@@ -6,9 +6,10 @@ import FAQAccordion from "./components/FAQAccordion";
 import EnTeteSite from "./components/EnTeteSite";
 import BarreCTAMobile from "./components/BarreCTAMobile";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "./components/EmplacementPreuve";
+import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
 import { SectionDeLaVoixAuLivre, SectionVotreLivre, VisuelLivre } from "./components/livre/PresentationLivre";
-import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule } from "@/lib/promesses";
+import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -53,7 +54,7 @@ const FAQ_ACCUEIL = [
   {
     question: "Le prix change-t-il selon la longueur de mon récit ?",
     reponse:
-      "Non. 155\u00a0€ quelle que soit la longueur finale de votre histoire — livre imprimé et relié inclus. Jamais de palier, jamais de supplément découvert après coup. Payable en une fois ou en plusieurs fois via Klarna.",
+      `Non. ${PRIX} quelle que soit la longueur finale de votre histoire — livre imprimé et relié inclus. Jamais de palier, jamais de supplément découvert après coup. Payable en une fois ou en plusieurs fois via Klarna. ${OFFRE_LANCEMENT}`,
   },
   {
     // Pérennité (étude des référents du 16/10/2026, validé par Régis le 17/10).
@@ -212,7 +213,7 @@ export default function Home() {
               Première séance offerte — sans compte, sans carte bancaire.
             </p>
             <p className="font-sans text-sm text-grege mt-1">
-              Ensuite, 155&nbsp;€ pour tout le parcours, livre relié compris.{" "}
+              Ensuite, {PRIX} pour tout le parcours, livre relié compris ({OFFRE_LANCEMENT.replace(/\.$/, "").toLowerCase()}).{" "}
               <a href="#prix" className={lienDiscret}>
                 Le détail
               </a>
@@ -472,7 +473,10 @@ export default function Home() {
         </div>
         <div className="relative max-w-4xl mx-auto">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="font-display text-6xl md:text-7xl font-normal">155&nbsp;€</p>
+            <OrnementFetes className="mb-5" />
+            <PhraseFetes texte="Autour de la table des fêtes, les histoires reviennent." className="text-lg text-ambre-doux mb-6" />
+            <p className="font-display text-6xl md:text-7xl font-normal">{PRIX}</p>
+            <p className="font-sans text-sm uppercase tracking-widest text-ambre mt-3">{OFFRE_LANCEMENT}</p>
             <p className="font-display text-xl md:text-2xl mt-4 text-balance">
               Votre parcours Racontez-moi, de la première conversation à votre livre.
             </p>

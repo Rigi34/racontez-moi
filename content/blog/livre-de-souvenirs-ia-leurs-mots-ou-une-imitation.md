@@ -79,7 +79,7 @@ Racontez-moi est l'un de ces services. Alors nous passons notre propre outil à 
 
 ## Racontez-moi, si l'idée vous parle
 
-Racontez-moi accompagne une personne dans le récit de sa vie, par de courtes séances à voix haute, jusqu'à un livre relié. Les séances sont illimitées, et le prix est de 155 €, tout compris, livre imprimé inclus, quelle que soit sa longueur. Vous pouvez l'utiliser pour vous-même ou l'offrir. [Voir comment ça marche](/fonctionnement)
+Racontez-moi accompagne une personne dans le récit de sa vie, par de courtes séances à voix haute, jusqu'à un livre relié. Les séances sont illimitées, et le prix de lancement est de 99 € jusqu'au 31 janvier, tout compris, livre imprimé inclus, quelle que soit sa longueur. Vous pouvez l'utiliser pour vous-même ou l'offrir. [Voir comment ça marche](/fonctionnement)
 
 Et vous, quelle phrase de vos parents aimeriez-vous retrouver telle quelle dans un livre ?
 

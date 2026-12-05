@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PRIX } from "@/lib/promesses";
 
 export default function FormulaireCadeau() {
   const [destinataire, setDestinataire] = useState("");
@@ -92,7 +93,7 @@ export default function FormulaireCadeau() {
         disabled={loading}
         className="w-full inline-block bg-encre text-blanc rounded-full font-sans font-medium text-lg px-8 py-4 hover:bg-[#3A3632] transition-colors disabled:opacity-40"
       >
-        {loading ? "Un instant…" : "Offrir Racontez-moi — 155€ →"}
+        {loading ? "Un instant…" : `Offrir Racontez-moi — ${PRIX} →`}
       </button>
       {error && <p className="font-sans text-sm text-red-700">{error}</p>}
     </form>

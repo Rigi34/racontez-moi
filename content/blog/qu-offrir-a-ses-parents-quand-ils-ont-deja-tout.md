@@ -106,7 +106,7 @@ C'est le défaut des cadeaux qui se créent : on ne peut pas les emballer. Bonn
 
 C'est l'idée de Racontez-moi : offrir à vos parents quelqu'un qui leur pose les questions. Cet interlocuteur est une intelligence artificielle. Ils répondent à voix haute, chez eux, une dizaine de minutes par séance, deux à trois fois par semaine, pendant environ six mois. Leurs mots deviennent des souvenirs écrits, qu'ils relisent et corrigent, puis un livre relié, livré chez eux, en France.
 
-Le certificat arrive aussitôt après le paiement, même un 24 décembre au soir. C'est 155 €, tout compris, livre relié inclus. Et si le cadeau ne convient pas, vous êtes remboursé intégralement, sans justification. C'est possible tant que le code n'a pas été activé, puis pendant les 30 jours qui suivent son activation (sauf si le livre a déjà été validé pour l'impression). [Découvrir le Cadeau Mémoire](/offrir)
+Le certificat arrive aussitôt après le paiement, même un 24 décembre au soir. C'est 99 € (prix de lancement jusqu'au 31 janvier), tout compris, livre relié inclus. Et si le cadeau ne convient pas, vous êtes remboursé intégralement, sans justification. C'est possible tant que le code n'a pas été activé, puis pendant les 30 jours qui suivent son activation (sauf si le livre a déjà été validé pour l'impression). [Découvrir le Cadeau Mémoire](/offrir)
 
 > **Pour les fêtes : −20 % avec le code RACONTEZ20**, valable jusqu'au 31 janvier, pour vous ou à offrir. [Offrir Racontez-moi](/offrir)
 

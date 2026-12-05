@@ -3,7 +3,7 @@ import { createClient } from "@/utils/supabase/server";
 import Link from "next/link";
 import BoutonParcours from "./BoutonParcours";
 import FondVivant from "@/app/components/FondVivant";
-import { RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE } from "@/lib/promesses";
+import { RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
 
 export default async function ParcoursPage() {
   const supabase = await createClient();
@@ -38,7 +38,8 @@ export default async function ParcoursPage() {
         </div>
 
         <div className="bg-blanc border border-sauge rounded-2xl px-8 py-10 space-y-2">
-          <p className="font-display text-4xl text-encre">155€</p>
+          <p className="font-display text-4xl text-encre">{PRIX}</p>
+          <p className="font-sans text-xs uppercase tracking-widest text-ambre-texte">{OFFRE_LANCEMENT}</p>
           <p className="font-sans text-sm text-grege">Tout compris, aucun palier — en une fois ou en plusieurs fois via Klarna.</p>
         </div>
 

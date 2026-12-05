@@ -14,4 +14,12 @@ export const IMPRESSION_LIBRE = "Votre livre peut être imprimé quand vous le d
 // suivi inclus, 9 à 11 jours de la commande à la livraison).
 export const DELAI_LIVRAISON = "Comptez environ dix jours entre la validation et la réception en France (envoi par La Poste, avec suivi).";
 
+// Prix de lancement des fêtes (05/12/2026, décision de Régis) : 99 € au lieu
+// de 155 €, jusqu'au 31 janvier 2027 — même échéance que le code −20 % des
+// vidéos et articles (coupon CYR1D8cF), qui reste actif et se cumule.
+// Le montant réellement payé vient du prix Stripe (STRIPE_PRICE_ID_PARCOURS) :
+// changer les deux ensemble. Pas de prix barré (règle du prix de référence).
+export const PRIX = "99\u00a0€";
+export const OFFRE_LANCEMENT = "Prix de lancement, jusqu'au 31 janvier 2027.";
+
 export const majuscule = (texte: string) => texte.charAt(0).toUpperCase() + texte.slice(1);
