@@ -6,7 +6,7 @@ import { chargerFragmentsAvecPhotos } from "@/lib/photos";
 import { lirePersonnalisationLivre } from "@/lib/profil-narrateur";
 
 // Assemblage réel du manuscrit — première brique du pipeline complet du
-// livre, nécessaire pour l'offre tout-compris à 155€ (décision du 28
+// livre, nécessaire pour l'offre tout-compris (prix : lib/promesses.ts PRIX) (décision du 28
 // juillet 2026, prix fixe unique, livre relié couleur inclus).
 export async function GET() {
   const supabase = await createClient();

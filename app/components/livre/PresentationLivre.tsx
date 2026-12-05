@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { qrSvg } from "@/lib/qr";
+import { PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
 import { urlEcoute, voixChoisieActive } from "@/lib/voix";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "../EmplacementPreuve";
 import CouleursCouverture from "./CouleursCouverture";
@@ -63,7 +64,7 @@ function FicheLivre() {
       : []),
     ["Avant l'impression", "Vous voyez le livre entier, page par page, et vous corrigez ce que vous voulez."],
     ["Aussi", "Le même récit en PDF et en ePub."],
-    ["Le prix", "155 € tout compris, livraison en France incluse."],
+    ["Le prix", `${PRIX} tout compris, livraison en France incluse. ${OFFRE_LANCEMENT}`],
   ];
   return (
     <dl className="divide-y divide-grege/20 border-y border-grege/20">

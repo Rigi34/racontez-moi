@@ -5,7 +5,7 @@ import EnTeteSite from "../components/EnTeteSite";
 import BarreCTAMobile from "../components/BarreCTAMobile";
 import { ListeCompris } from "../components/OffreParcours";
 import FondVivant from "@/app/components/FondVivant";
-import { DUREE_SEANCE, RYTHME_SEANCES, DUREE_PARCOURS } from "@/lib/promesses";
+import { DUREE_SEANCE, RYTHME_SEANCES, DUREE_PARCOURS, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
 
 export const metadata: Metadata = {
   title: "Cadeau Mémoire — Racontez-moi",
@@ -45,8 +45,8 @@ export default function OffrirPage() {
         </a>
 
         <p className="font-sans text-sm text-grege mt-5 max-w-md">
-          155&nbsp;€, tout compris, livre relié inclus. Le certificat arrive aussitôt après le
-          paiement.
+          {PRIX}, tout compris, livre relié inclus. {OFFRE_LANCEMENT} Le certificat arrive
+          aussitôt après le paiement.
         </p>
       </section>
       </div>
@@ -213,8 +213,9 @@ export default function OffrirPage() {
               Entretiens illimités · Manuscrit en PDF et ebook · Livre imprimé et relié couleur inclus
             </p>
             <p className="font-display text-4xl text-encre mb-1">
-              155€
+              {PRIX}
             </p>
+            <p className="font-sans text-xs uppercase tracking-widest text-ambre-texte mb-2">{OFFRE_LANCEMENT}</p>
             <p className="font-sans text-sm text-grege mb-6">
               Tout compris — même prix quelle que soit la longueur du récit. En une fois ou en
               plusieurs fois via Klarna.
@@ -311,7 +312,7 @@ export default function OffrirPage() {
         </div>
       </footer>
 
-      <BarreCTAMobile cible="offrir-cta" libelle="Offrir Racontez-moi — 155 €" />
+      <BarreCTAMobile cible="offrir-cta" libelle={`Offrir Racontez-moi — ${PRIX}`} />
     </main>
   );
 }

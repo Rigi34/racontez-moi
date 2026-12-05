@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// Ce que contient réellement l'offre à 155 € — 02/10/2026. Chaque ligne est
+// Ce que contient réellement l'offre (prix : lib/promesses.ts PRIX) — 02/10/2026. Chaque ligne est
 // vérifiée contre le code et les CGV (app/mentions-legales, art. 2 à 6) ;
 // ne rien ajouter ici qui ne soit pas réellement construit :
 // - séances sans limite de nombre (CGV art. 2) ;

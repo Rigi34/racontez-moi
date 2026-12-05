@@ -229,7 +229,8 @@ export default function MentionsLegales() {
               2. Prix
             </h2>
             <p>
-              Cette prestation est proposée au prix unique de 155€ TTC, incluant des séances
+              Cette prestation est proposée au prix unique de 99&nbsp;€ TTC (prix de lancement,
+              valable pour toute commande passée jusqu&apos;au 31 janvier 2027 inclus), incluant des séances
               illimitées, le manuscrit au format PDF et ebook, ainsi que le livre imprimé
               et relié en couleur — quels que soient le nombre de pages ou de photos du
               récit final. Ce prix ne varie jamais après l&apos;achat, y compris dans le
