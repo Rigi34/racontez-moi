@@ -23,6 +23,8 @@ export type BlogPost = {
   body: string;
   /** Date de publication de l'article, « AAAA-MM-JJ ». */
   date?: string;
+  /** Image de partage d'un article sans vidéo, par exemple « /blog/mon-article.jpg » (1280 × 720). */
+  image?: string;
   video?: BlogVideo;
 };
 
@@ -47,6 +49,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     description: data.description as string,
     body: content.trim(),
     date: lireDate(data.date),
+    image: typeof data.image === "string" && data.image.startsWith("/") ? data.image : undefined,
     video: lireVideo(data.video),
   };
 }
@@ -100,6 +103,7 @@ export function donneesStructurees(post: BlogPost): object[] {
     publisher: { "@type": "Organization", name: "Racontez-moi", url: SITE },
   };
   if (post.date) article.datePublished = post.date;
+  if (post.image) article.image = `${SITE}${post.image}`;
   if (!post.video) return [article];
   const v = post.video;
   article.image = `${SITE}${v.vignette}`;

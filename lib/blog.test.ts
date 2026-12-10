@@ -34,6 +34,11 @@ describe("donneesStructurees", () => {
     expect(d[0]["@type"]).toBe("BlogPosting");
     expect(d[0].datePublished).toBe("2026-11-24");
   });
+  it("article sans vidéo mais avec une image", () => {
+    const d = donneesStructurees({ ...base, image: "/blog/s.jpg" }) as Record<string, unknown>[];
+    expect(d).toHaveLength(1);
+    expect(d[0].image).toBe("https://racontez-moi.com/blog/s.jpg");
+  });
   it("ajoute la vidéo avec embed sans cookies", () => {
     const d = donneesStructurees({
       ...base,
