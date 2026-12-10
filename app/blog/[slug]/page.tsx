@@ -28,10 +28,32 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
+  // Aperçu des liens partagés (Facebook, WhatsApp…) : sans ces champs, chaque
+  // article affichait le titre et l'image de l'accueil. Next remplace le bloc
+  // openGraph/twitter du layout en entier : tout est donc redonné ici.
+  const image = post.video
+    ? { url: post.video.vignette, width: 1280, height: 720, alt: post.title }
+    : { url: "/og-image.jpg", width: 1200, height: 630, alt: "Une personne tenant le livre Racontez-moi" };
   return {
     title: post.title,
     description: post.description,
     alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.description,
+      url: `/blog/${slug}`,
+      siteName: "Racontez-moi",
+      locale: "fr_FR",
+      publishedTime: post.date,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images: [image.url],
+    },
   };
 }
 
