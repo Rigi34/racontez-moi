@@ -31,8 +31,9 @@ export async function generateMetadata({
   // Aperçu des liens partagés (Facebook, WhatsApp…) : sans ces champs, chaque
   // article affichait le titre et l'image de l'accueil. Next remplace le bloc
   // openGraph/twitter du layout en entier : tout est donc redonné ici.
-  const image = post.video
-    ? { url: post.video.vignette, width: 1280, height: 720, alt: post.title }
+  const visuel = post.video?.vignette ?? post.image;
+  const image = visuel
+    ? { url: visuel, width: 1280, height: 720, alt: post.title }
     : { url: "/og-image.jpg", width: 1200, height: 630, alt: "Une personne tenant le livre Racontez-moi" };
   return {
     title: post.title,
