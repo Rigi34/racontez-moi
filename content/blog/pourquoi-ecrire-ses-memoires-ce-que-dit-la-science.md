@@ -1,6 +1,11 @@
 ---
 title: "Pourquoi écrire ses mémoires : ce que dit vraiment la science"
 description: "Un prix Nobel de médecine, un pionnier de la psychologie du développement et le chercheur qui a montré les bienfaits de mettre en mots ce qu'on a vécu : voici ce que la recherche dit, depuis 60 ans, sur l'écriture de sa propre histoire."
+video:
+  youtube: "G0RS9O1b7i0"
+  duree: "PT4M37S"
+  date: "2026-12-09"
+  vignette: "/blog/pourquoi-ecrire-ses-memoires-ce-que-dit-la-science.jpg"
 ---
 
 # Pourquoi écrire ses mémoires : ce que dit vraiment la science
