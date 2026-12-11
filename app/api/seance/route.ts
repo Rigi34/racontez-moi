@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { createClient } from "@/utils/supabase/server";
-import { QUESTION_INITIALE, QUESTION_POUR_QUI, QUESTION_PRENOM, construireSystemRelance } from "@/lib/prompts";
+import { QUESTION_INITIALE, QUESTION_POUR_QUI, QUESTION_PRENOM, construireSystemRelance, echangePourRelance } from "@/lib/prompts";
 import { embedText } from "@/lib/embeddings";
 import { retrieverTechniques } from "@/lib/retrieval";
 import {
@@ -425,7 +425,9 @@ export async function POST(req: NextRequest) {
           derniereSession?.resume_session ?? "",
           session.question_est_nucleaire ?? false
         ),
-        messages: [{ role: "user", content: reponse }],
+        messages: [
+          { role: "user", content: echangePourRelance(session.question_ouverture ?? QUESTION_INITIALE, transcriptAvecReponse) },
+        ],
       });
       relance = relanceSure((message.content[0] as { type: string; text: string }).text.trim());
     } catch (e) {
@@ -476,7 +478,7 @@ export async function POST(req: NextRequest) {
 
     const { data: session } = await supabase
       .from("sessions")
-      .select("id, transcript, status, question_est_nucleaire")
+      .select("id, transcript, status, question_ouverture, question_est_nucleaire")
       .eq("id", session_id)
       .eq("user_id", user.id)
       .maybeSingle();
@@ -526,7 +528,9 @@ export async function POST(req: NextRequest) {
           derniereSession?.resume_session ?? "",
           session.question_est_nucleaire ?? false
         ),
-        messages: [{ role: "user", content: reponseRelance }],
+        messages: [
+          { role: "user", content: echangePourRelance(session.question_ouverture ?? QUESTION_INITIALE, transcriptAvecReponse) },
+        ],
       });
       relance2 = relanceSure((message.content[0] as { type: string; text: string }).text.trim());
     } catch (e) {

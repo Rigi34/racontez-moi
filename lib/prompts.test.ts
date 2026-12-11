@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { SYSTEM_FRAGMENT } from "./prompts";
+import { SYSTEM_FRAGMENT, construireSystemRelance, echangePourRelance } from "./prompts";
 
 // Garde-fou contre une régression des règles de fidélité (16/11/2026).
 describe("SYSTEM_FRAGMENT — fidélité", () => {
@@ -30,5 +30,22 @@ describe("SYSTEM_FRAGMENT — naturel (11/12/2026)", () => {
   });
   it("garde le sens des réponses que la question éclaire", () => {
     expect(SYSTEM_FRAGMENT).toContain("Le lecteur ne verra pas les questions");
+  });
+});
+
+describe("relances (11/12/2026)", () => {
+  it("transmet la question posée et tout l'échange", () => {
+    expect(
+      echangePourRelance("Quel objet gardez-vous ?", [
+        { role: "narrateur", text: "Une montre." },
+        { role: "relance", text: "À qui était-elle ?" },
+        { role: "narrateur", text: "À mon père." },
+      ])
+    ).toBe("Question posée : Quel objet gardez-vous ?\n\nRéponse : Une montre.\n\nRelance posée : À qui était-elle ?\n\nRéponse : À mon père.");
+  });
+  it("ne demande plus de détail supposé", () => {
+    expect(construireSystemRelance([])).toContain("Ne suppose rien");
+    expect(construireSystemRelance([])).not.toContain("probable");
+    expect(construireSystemRelance([])).toContain("n'interroge jamais le drame");
   });
 });

@@ -175,16 +175,9 @@ export async function lireProfil(supabase: SupabaseClient, userId: string): Prom
 export function resumerProfilPourPrompt(profil: ProfilNarrateur): string {
   const lignes: string[] = [];
 
-  if (profil.periodes_couvertes.length) {
-    lignes.push(
-      `Périodes déjà explorées : ${profil.periodes_couvertes.join(", ")}. Privilégie une période encore peu couverte plutôt que de revenir toujours sur la même.`
-    );
-  }
-  if (profil.ancrages_sensoriels_utilises.length) {
-    lignes.push(
-      `Ancrages sensoriels déjà sollicités : ${profil.ancrages_sensoriels_utilises.join(", ")}. Varie le sens convoqué plutôt que de répéter toujours le même.`
-    );
-  }
+  // Périodes et ancrages sensoriels ne sont plus transmis (11/12/2026) : ils
+  // poussaient la relance vers une autre période ou un autre sens que ce que
+  // la personne venait de raconter.
   if (profil.sujets_esquives.length) {
     lignes.push(
       `Sujets que cette personne a esquivés jusqu'ici : ${profil.sujets_esquives.join(", ")}. N'y reviens pas frontalement — laisse-les de côté sauf si elle les amène elle-même.`

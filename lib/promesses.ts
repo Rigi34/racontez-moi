@@ -1,7 +1,7 @@
 // Promesses affichées au public sur la durée et le rythme (16/11/2026,
 // décision de Régis) : une seule source, pour ne plus avoir à corriger sept
-// pages à la main. Base du calcul : ~65 séances pour un parcours complet
-// (16 sections × QUESTIONS_CIBLE_PAR_SECTION + ouverture, cf.
+// pages à la main. Base du calcul : ~69 séances pour un parcours complet
+// (17 sections × QUESTIONS_CIBLE_PAR_SECTION + ouverture, cf.
 // lib/banque-questions.ts), séance mesurée à ~10 min (TEST, médiane 9,7 min,
 // 16/11/2026). À 2-3 séances par semaine : environ six mois. Le livre reste
 // imprimable dès PAGES_MINIMUM_RELIE pages (lib/lulu.ts).
