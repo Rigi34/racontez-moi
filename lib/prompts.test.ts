@@ -41,7 +41,12 @@ describe("relances (11/12/2026)", () => {
         { role: "relance", text: "À qui était-elle ?" },
         { role: "narrateur", text: "À mon père." },
       ])
-    ).toBe("Question posée : Quel objet gardez-vous ?\n\nRéponse : Une montre.\n\nRelance posée : À qui était-elle ?\n\nRéponse : À mon père.");
+    ).toContain("Question posée : Quel objet gardez-vous ?\n\nRéponse : Une montre.\n\nRelance posée : À qui était-elle ?\n\nRéponse : À mon père.");
+  });
+  it("demande un autre début pour la seconde relance", () => {
+    const n = { role: "narrateur", text: "Une montre." };
+    expect(echangePourRelance("Quel objet ?", [n])).toBe("Question posée : Quel objet ?\n\nRéponse : Une montre.");
+    expect(echangePourRelance("Quel objet ?", [n, { role: "relance", text: "Qu'est-ce que vous en faisiez ?" }, n])).toContain("« Qu'est-ce que »");
   });
   it("ne demande plus de détail supposé", () => {
     expect(construireSystemRelance([])).toContain("Ne suppose rien");
