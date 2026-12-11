@@ -14,6 +14,7 @@ import {
   donneesStructurees,
 } from "@/lib/blog";
 import FondVivant from "@/app/components/FondVivant";
+import EcouterArticle from "@/app/components/blog/EcouterArticle";
 import VideoYoutube from "@/app/components/blog/VideoYoutube";
 
 export function generateStaticParams() {
@@ -157,6 +158,20 @@ export default async function BlogPostPage({
   const toc = extractToc(main);
   // Avec une vidéo, l'introduction s'affiche d'abord, puis la vidéo, puis la suite.
   const { intro, suite } = post.video ? splitIntro(main) : { intro: main, suite: "" };
+  const { audio } = post;
+  const Titre = composants.h1 as React.ElementType;
+  // Le lecteur audio se place juste sous le titre de l'article.
+  const composantsIntro: Components = audio
+    ? {
+        ...composants,
+        h1: ({ children }) => (
+          <>
+            <Titre>{children}</Titre>
+            <EcouterArticle src={audio.fichier} duree={dureeLisible(audio.duree)} />
+          </>
+        ),
+      }
+    : composants;
   const jsonLd = JSON.stringify(donneesStructurees(post)).replace(/</g, "\\u003c");
 
   return (
@@ -221,7 +236,7 @@ export default async function BlogPostPage({
           <div className="fr-typography">
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
-              components={composants}
+              components={composantsIntro}
             >
               {intro}
             </ReactMarkdown>
