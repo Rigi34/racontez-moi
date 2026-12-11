@@ -3,6 +3,9 @@ title: "Ma vie n'a rien d'intéressant. Vraiment ?"
 date: 2026-12-10
 description: "En 1939, une « ménagère de 49 ans » commence un journal. Son histoire montre pourquoi nous jugeons si mal notre propre vie, et par où commencer à la raconter."
 image: "/blog/ma-vie-n-a-rien-d-interessant-vraiment.jpg"
+audio:
+  fichier: "/audio/ma-vie-n-a-rien-d-interessant-vraiment.mp3"
+  duree: "PT5M43S"
 ---
 
 # Ma vie n'a rien d'intéressant. Vraiment ?

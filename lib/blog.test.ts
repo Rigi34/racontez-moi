@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { lireDate, dureeLisible, splitIntro, donneesStructurees, type BlogPost } from "./blog";
+import { lireAudio, lireDate, dureeLisible, splitIntro, donneesStructurees, type BlogPost } from "./blog";
 
 describe("dureeLisible", () => {
   it("arrondit à la minute", () => {
@@ -49,6 +49,19 @@ describe("donneesStructurees", () => {
     expect(d[1].thumbnailUrl).toEqual(["https://racontez-moi.com/blog/s.jpg"]);
     expect(d[1].duration).toBe("PT4M13S");
     expect(d[1].uploadDate).toBe("2026-11-24T12:00:00+00:00");
+  });
+});
+
+describe("lireAudio", () => {
+  it("accepte un fichier du dossier /audio avec sa durée", () => {
+    const audio = { fichier: "/audio/mon-article.mp3", duree: "PT5M43S" };
+    expect(lireAudio(audio)).toEqual(audio);
+  });
+  it("ignore un champ absent, incomplet ou mal formé", () => {
+    expect(lireAudio(undefined)).toBeUndefined();
+    expect(lireAudio({ fichier: "/audio/a.mp3" })).toBeUndefined();
+    expect(lireAudio({ fichier: "/audio/a.mp3", duree: "5:43" })).toBeUndefined();
+    expect(lireAudio({ fichier: "https://ailleurs.fr/a.mp3", duree: "PT5M43S" })).toBeUndefined();
   });
 });
 

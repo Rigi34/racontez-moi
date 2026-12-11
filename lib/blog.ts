@@ -16,6 +16,14 @@ export type BlogVideo = {
   vignette: string;
 };
 
+/** Lecture de l'article à voix haute. */
+export type BlogAudio = {
+  /** Fichier servi par le site, par exemple « /audio/mon-article.mp3 ». */
+  fichier: string;
+  /** Durée au format ISO 8601, par exemple « PT5M43S ». */
+  duree: string;
+};
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -26,6 +34,7 @@ export type BlogPost = {
   /** Image de partage d'un article sans vidéo, par exemple « /blog/mon-article.jpg » (1280 × 720). */
   image?: string;
   video?: BlogVideo;
+  audio?: BlogAudio;
 };
 
 export function getAllSlugs(): string[] {
@@ -51,6 +60,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     date: lireDate(data.date),
     image: typeof data.image === "string" && data.image.startsWith("/") ? data.image : undefined,
     video: lireVideo(data.video),
+    audio: lireAudio(data.audio),
   };
 }
 
@@ -59,6 +69,14 @@ export function lireDate(d: unknown): string | undefined {
   if (d instanceof Date && !isNaN(d.getTime())) return d.toISOString().slice(0, 10);
   if (typeof d === "string" && /^\d{4}-\d{2}-\d{2}/.test(d)) return d.slice(0, 10);
   return undefined;
+}
+
+export function lireAudio(a: unknown): BlogAudio | undefined {
+  if (!a || typeof a !== "object") return undefined;
+  const { fichier, duree } = a as Record<string, unknown>;
+  if (typeof fichier !== "string" || !/^\/audio\/[\w-]+\.mp3$/.test(fichier)) return undefined;
+  if (typeof duree !== "string" || !dureeLisible(duree)) return undefined;
+  return { fichier, duree };
 }
 
 function lireVideo(v: unknown): BlogVideo | undefined {
