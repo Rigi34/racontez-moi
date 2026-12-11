@@ -14,11 +14,11 @@ const MOTS_PAR_PAGE = 300;
 
 export type Progression = {
   pagesEstimees: number;
-  // 0-100 — moyenne, sur les 16 sections, de l'avancement fractionnel de
+  // 0-100 — moyenne, sur les 17 sections, de l'avancement fractionnel de
   // chacune (questions distinctes posées / QUESTIONS_CIBLE_PAR_SECTION,
   // plafonné à 1) plutôt qu'une couverture binaire section faite/pas faite
   // (décision du 26/07/2026, suite à la revue de Claude Pro : avance à
-  // chaque séance plutôt que par paliers de 1/16).
+  // chaque séance plutôt que par paliers de 1/17).
   pourcentageCouverture: number;
 };
 

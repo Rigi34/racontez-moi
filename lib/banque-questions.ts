@@ -3,7 +3,7 @@
 // d'ouverture des séances suivantes (décision du 22 juillet 2026). La toute
 // première séance d'un narrateur reste QUESTION_INITIALE (cf. lib/prompts.ts,
 // thématiquement section A) ; cette sélection ne s'applique donc qu'à
-// partir de la 2e séance, sur les sections B à Q.
+// partir de la 2e séance, sur toutes les sections.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -13,7 +13,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 // (section O) est un anticlimax narratif documenté par la littérature
 // (Rainer, Gornick, Zinsser, Erikson) ; la transmission intergénérationnelle
 // referme mieux le cycle.
-export const SECTIONS_APRES_OUVERTURE = ["B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "Q", "P"];
+// A ajoutée le 11/12/2026 : ses questions n'étaient jamais posées, la petite
+// enfance se réduisait à la question d'ouverture.
+export const SECTIONS_APRES_OUVERTURE = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "Q", "P"];
 
 // Nombre de questions visées par section avant de considérer une section
 // comme "faite" et de passer à la suivante (1 question nucléaire [N] + 3 de
@@ -53,6 +55,74 @@ export async function questionsDistinctesParSection(
   return parSection;
 }
 
+// « La maison où vous avez grandi, pièce par pièce » : trop proche de
+// QUESTION_INITIALE, posée à tout le monde en première séance.
+const NUMEROS_ECARTES = new Set([3]);
+
+// Place, dans l'ordre de la vie, des questions ajoutées en fin de banque
+// (206 à 212) ; les autres suivent leur numéro.
+const PLACE: Record<number, number> = { 206: 58.5, 207: 149.5, 208: 147.5, 209: 148.5, 210: 49.5, 211: 48.5, 212: 47.5 };
+const place = (q: QuestionBanque) => PLACE[q.numero] ?? q.numero;
+
+// Section suivante. Premier tour : on avance dans l'ordre, sans revenir en
+// arrière tant qu'il reste une section plus loin (un récit déjà commencé à
+// l'adolescence ne repart pas à la petite enfance), puis on complète ce qui
+// manque. Tours suivants : quatre questions de plus par section, dans
+// l'ordre, jusqu'à épuisement de la banque (avant le 11/12/2026, le second
+// tour restait bloqué sur la première section).
+export function choisirSection(parSection: Map<string, Set<string>>, totaux: Map<string, number>): string | null {
+  const posees = (s: string) => parSection.get(s)?.size ?? 0;
+  const total = (s: string) => totaux.get(s) ?? 0;
+  const tourMax = Math.ceil(Math.max(0, ...SECTIONS_APRES_OUVERTURE.map(total)) / QUESTIONS_CIBLE_PAR_SECTION);
+  for (let tour = 1; tour <= tourMax; tour++) {
+    const incomplete = (s: string) => posees(s) < Math.min(total(s), tour * QUESTIONS_CIBLE_PAR_SECTION);
+    let debut = 0;
+    SECTIONS_APRES_OUVERTURE.forEach((s, i) => {
+      if (posees(s) > (tour - 1) * QUESTIONS_CIBLE_PAR_SECTION) debut = i;
+    });
+    const suivante =
+      SECTIONS_APRES_OUVERTURE.slice(debut).find(incomplete) ?? SECTIONS_APRES_OUVERTURE.find(incomplete);
+    if (suivante) return suivante;
+  }
+  return null;
+}
+
+// Question suivante dans une section : trois questions de contexte, tirées
+// l'une dans le début, l'autre dans le milieu, la dernière dans la fin de la
+// section (dans l'ordre de la vie, 11/12/2026 ; tirage au hasard auparavant,
+// qui pouvait demander le mariage avant la rencontre), puis la question
+// nucléaire [N], point d'ancrage de clôture (décision du 26/07/2026).
+// Ensuite, les questions restantes, dans l'ordre.
+export function choisirQuestion(
+  questions: QuestionBanque[],
+  dejaPosees: Set<string>,
+  hasard: () => number = Math.random
+): QuestionBanque | null {
+  if (!questions.length) return null;
+  const tirer = (liste: QuestionBanque[]) => liste[Math.floor(hasard() * liste.length)];
+  const triees = [...questions].sort((a, b) => place(a) - place(b));
+  const contexte = triees.filter((q) => !q.est_nucleaire);
+  const nucleaires = triees.filter((q) => q.est_nucleaire);
+  const etapes = QUESTIONS_CIBLE_PAR_SECTION - 1;
+  const etape = contexte.filter((q) => dejaPosees.has(q.texte)).length;
+
+  if (etape < etapes) {
+    const borne = (n: number) => Math.round((n * contexte.length) / etapes);
+    const dernierePosee = contexte.reduce((max, q, i) => (dejaPosees.has(q.texte) ? i : max), -1);
+    const libres = contexte
+      .slice(borne(etape), borne(etape + 1))
+      .filter((q) => !dejaPosees.has(q.texte) && contexte.indexOf(q) > dernierePosee);
+    const suite = contexte.filter((q, i) => i > dernierePosee && !dejaPosees.has(q.texte));
+    const reste = contexte.filter((q) => !dejaPosees.has(q.texte));
+    if (libres.length) return tirer(libres);
+    if (suite.length) return suite[0];
+    if (reste.length) return reste[0];
+  }
+  const nucleaireLibre = nucleaires.find((q) => !dejaPosees.has(q.texte));
+  if (nucleaireLibre) return nucleaireLibre;
+  return triees.find((q) => !dejaPosees.has(q.texte)) ?? tirer(triees);
+}
+
 export async function prochaineQuestionBanque(
   supabase: SupabaseClient,
   userId: string
@@ -61,56 +131,22 @@ export async function prochaineQuestionBanque(
   // pas reproposer immédiatement la même question dans une section — mais
   // pas pour la progression (cf. lib/progression.ts, qui ne garde que les
   // séances "completed").
-  const parSection = await questionsDistinctesParSection(supabase, userId);
+  const [parSection, { data }] = await Promise.all([
+    questionsDistinctesParSection(supabase, userId),
+    supabase.from("banque_questions").select("numero, section, titre_section, texte, est_nucleaire"),
+  ]);
+  const banque = ((data ?? []) as QuestionBanque[]).filter((q) => !NUMEROS_ECARTES.has(q.numero));
+  if (!banque.length) return null;
 
-  const prochaineSection =
-    SECTIONS_APRES_OUVERTURE.find((s) => (parSection.get(s)?.size ?? 0) < QUESTIONS_CIBLE_PAR_SECTION) ??
-    // Toutes les sections ont atteint leur quota (narrateur très engagé) :
-    // on repart pour un nouveau tour plutôt que de ne plus rien proposer.
-    SECTIONS_APRES_OUVERTURE[0];
+  const totaux = new Map<string, number>();
+  for (const q of banque) totaux.set(q.section, (totaux.get(q.section) ?? 0) + 1);
 
-  const dejaPosees = parSection.get(prochaineSection) ?? new Set<string>();
-
-  const { data } = await supabase
-    .from("banque_questions")
-    .select("numero, section, titre_section, texte, est_nucleaire")
-    .eq("section", prochaineSection);
-
-  if (!data?.length) return null;
-
-  const contexte = data.filter((q) => !q.est_nucleaire);
-  const nucleaire = data.filter((q) => q.est_nucleaire);
-  const contextePosesCount = contexte.filter((q) => dejaPosees.has(q.texte)).length;
-  const nucleaireDejaPosee = nucleaire.some((q) => dejaPosees.has(q.texte));
-
-  // La question [N] est réservée à la dernière place du quota de section (1
-  // nucléaire + 3 de contexte, QUESTIONS_CIBLE_PAR_SECTION) — jamais
-  // proposée avant que les questions de contexte n'aient été posées, pour
-  // rester le point d'ancrage émotionnel de clôture voulu (décision du
-  // 26/07/2026). Bug corrigé le 29/07/2026 : un filtre est_nucleaire=false
-  // l'excluait purement et simplement de toute sélection, quel que soit
-  // l'avancement dans la section.
-  let pool: typeof data;
-  if (contextePosesCount < QUESTIONS_CIBLE_PAR_SECTION - 1 && contexte.some((q) => !dejaPosees.has(q.texte))) {
-    pool = contexte.filter((q) => !dejaPosees.has(q.texte));
-  } else if (!nucleaireDejaPosee && nucleaire.length) {
-    pool = nucleaire;
-  } else {
-    // Quota déjà atteint ou section épuisée dans les deux catégories (tour
-    // suivant du cycle) : on retombe sur les questions non encore posées,
-    // puis sur l'ensemble si tout a déjà été utilisé.
-    const nonPosees = data.filter((q) => !dejaPosees.has(q.texte));
-    pool = nonPosees.length ? nonPosees : data;
-  }
-
-  const choisie = pool[Math.floor(Math.random() * pool.length)];
-  return {
-    numero: choisie.numero,
-    section: choisie.section,
-    titre_section: choisie.titre_section,
-    texte: choisie.texte,
-    est_nucleaire: choisie.est_nucleaire,
-  };
+  // Banque épuisée : on repart du début plutôt que de ne plus rien proposer.
+  const section = choisirSection(parSection, totaux) ?? SECTIONS_APRES_OUVERTURE[0];
+  return choisirQuestion(
+    banque.filter((q) => q.section === section),
+    parSection.get(section) ?? new Set<string>()
+  );
 }
 
 // Titre lisible pour la toute première séance (section A, thématiquement

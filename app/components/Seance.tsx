@@ -85,7 +85,7 @@ const INVITATIONS = [
 
 // Approximation légère de l'idée "saisons du livre" (retour du 24 juillet) :
 // une seule photo, mais la teinte du voile glisse doucement selon
-// l'avancement dans le cycle des 16 sections — jamais nommée, jamais
+// l'avancement dans le cycle des 17 sections — jamais nommée, jamais
 // écrite. Pas encore de vraies photos saisonnières (idée plus large,
 // à discuter séparément si elle mérite sa propre production photo).
 const TEINTES_AMBIANCE = ["#EEF0DE", "#F7E9C7", "#F2DAB8", "#E6ECEF"];
@@ -1115,7 +1115,7 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
           />
         )}
 
-        {/* Phase 2 — Première relance sensorielle */}
+        {/* Phase 2 — Première relance */}
         {phase === "relance" && (
           <ZoneEcoute
             eyebrow="Vous continuez de raconter"
@@ -1140,7 +1140,7 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
           />
         )}
 
-        {/* Phase 2bis — Seconde relance sensorielle */}
+        {/* Phase 2bis — Seconde relance */}
         {phase === "relance2" && (
           <ZoneEcoute
             eyebrow="Vous continuez de raconter"
