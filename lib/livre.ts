@@ -17,7 +17,9 @@ const PAGE_FOND_PERDU_HAUTEUR_MM = 234.96;
 // 205 questions (A à G), puis les sections thématiques (H à Q), et le bilan
 // de vie (O) toujours en dernier — même logique que la sélection adaptative
 // des séances, qui garde déjà O pour la fin (lib/banque-questions.ts).
-export const ORDRE_SECTIONS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "P", "Q", "O"];
+// S (arrivée d'un enfant) suit la parentalité, R (un être cher disparu) les
+// épreuves : deux thèmes à part (14/12/2026).
+export const ORDRE_SECTIONS = ["A", "B", "C", "D", "E", "F", "G", "S", "H", "I", "R", "J", "K", "L", "M", "N", "P", "Q", "O"];
 
 // Titres de chapitre = titres des sections de la banque (scripts/data/
 // banque-205-questions.md), à peine allégés pour l'imprimé (la tranche
@@ -40,6 +42,8 @@ export const TITRES_CHAPITRES: Record<string, string> = {
   O: "Bilan de vie, sagesse et transmission",
   P: "Grands-parents, petits-enfants et lignée",
   Q: "Argent, maison et vie matérielle",
+  R: "Un être cher disparu",
+  S: "L'arrivée d'un enfant",
 };
 
 export type FragmentPourLivre = {

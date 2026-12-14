@@ -9,6 +9,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SECTIONS_APRES_OUVERTURE, QUESTIONS_CIBLE_PAR_SECTION, questionsDistinctesParSection } from "./banque-questions";
+import { lireTheme, sectionsDuTheme } from "./themes";
 
 const MOTS_PAR_PAGE = 300;
 
@@ -23,13 +24,24 @@ export type Progression = {
 };
 
 export async function calculerProgression(supabase: SupabaseClient, userId: string): Promise<Progression> {
-  const [{ data: fragments }, parSection] = await Promise.all([
+  const [{ data: fragments }, parSection, theme] = await Promise.all([
     supabase.from("fragments").select("texte").eq("user_id", userId).neq("statut", "a_revoir"),
     questionsDistinctesParSection(supabase, userId, { statuts: ["completed"] }),
+    lireTheme(supabase, userId),
   ]);
 
   const nombreMots = (fragments ?? []).reduce((total, f) => total + f.texte.trim().split(/\s+/).filter(Boolean).length, 0);
   const pagesEstimees = Math.max(1, Math.round(nombreMots / MOTS_PAR_PAGE));
+
+  // Livre à thème : avancement sur les seules sections du thème, une section
+  // comptant pour trois tours de quatre questions (un thème se raconte plus
+  // en profondeur) ; sans cela la barre restait presque vide (14/12/2026).
+  const duTheme = sectionsDuTheme(theme);
+  if (duTheme) {
+    const cible = 3 * QUESTIONS_CIBLE_PAR_SECTION;
+    const avancement = duTheme.reduce((t, s) => t + Math.min(parSection.get(s)?.size ?? 0, cible) / cible, 0);
+    return { pagesEstimees, pourcentageCouverture: Math.round((avancement / duTheme.length) * 100) };
+  }
 
   const avancementTotal = SECTIONS_APRES_OUVERTURE.reduce((total, section) => {
     const nombreQuestions = parSection.get(section)?.size ?? 0;

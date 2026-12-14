@@ -61,8 +61,10 @@ export async function questionsDistinctesParSection(
 const NUMEROS_ECARTES = new Set([3]);
 
 // Place, dans l'ordre de la vie, des questions ajoutées en fin de banque
-// (206 à 212) ; les autres suivent leur numéro.
-const PLACE: Record<number, number> = { 206: 58.5, 207: 149.5, 208: 147.5, 209: 148.5, 210: 49.5, 211: 48.5, 212: 47.5 };
+// (206 à 212) ; les autres suivent leur numéro. 110 (« Qui vous a permis de
+// tenir ? ») ouvre la section I, plus douce que « l'épreuve la plus
+// difficile de votre vie » (décision de Régis, 14/12/2026).
+const PLACE: Record<number, number> = { 110: 105.5, 206: 58.5, 207: 149.5, 208: 147.5, 209: 148.5, 210: 49.5, 211: 48.5, 212: 47.5 };
 const place = (q: QuestionBanque) => PLACE[q.numero] ?? q.numero;
 
 // Section suivante. Premier tour : on avance dans l'ordre, sans revenir en
@@ -159,7 +161,9 @@ export async function prochaineQuestionBanque(
   ]);
   // Livre à thème : seules les sections du thème, dans l'ordre de la vie.
   const duTheme = sectionsDuTheme(theme);
-  const sections = duTheme ? SECTIONS_APRES_OUVERTURE.filter((s) => duTheme.includes(s)) : SECTIONS_APRES_OUVERTURE;
+  const sections = duTheme
+    ? [...SECTIONS_APRES_OUVERTURE.filter((s) => duTheme.includes(s)), ...duTheme.filter((s) => !SECTIONS_APRES_OUVERTURE.includes(s))]
+    : SECTIONS_APRES_OUVERTURE;
   const banque = ((data ?? []) as QuestionBanque[]).filter((q) => !NUMEROS_ECARTES.has(q.numero));
   if (!banque.length) return null;
 
