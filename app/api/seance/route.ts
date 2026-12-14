@@ -3,7 +3,6 @@ import Anthropic from "@anthropic-ai/sdk";
 import { createClient } from "@/utils/supabase/server";
 import { QUESTION_INITIALE, QUESTION_POUR_QUI, QUESTION_PRENOM, construireSystemRelance, echangePourRelance } from "@/lib/prompts";
 import { embedText } from "@/lib/embeddings";
-import { retrieverTechniques } from "@/lib/retrieval";
 import {
   lireProfil,
   resumerProfilPourPrompt,
@@ -399,8 +398,7 @@ export async function POST(req: NextRequest) {
       if (erreurReponse) return echecEnregistrement("sauvegarde de la réponse (seance/relance)", erreurReponse.message);
     }
 
-    const [techniques, profil, derniereSession] = await Promise.all([
-      retrieverTechniques(supabase, reponse, "type_question", 3),
+    const [profil, derniereSession] = await Promise.all([
       lireProfil(supabase, user.id),
       supabase
         .from("sessions")
@@ -417,10 +415,10 @@ export async function POST(req: NextRequest) {
     let relance: string;
     try {
       const message = await client.messages.create({
-        model: "claude-haiku-4-5-20251001",
+        model: "claude-sonnet-4-6",
         max_tokens: 80,
         system: construireSystemRelance(
-          techniques.map((t) => t.texte),
+          [],
           resumerProfilPourPrompt(profil),
           derniereSession?.resume_session ?? "",
           session.question_est_nucleaire ?? false
@@ -452,7 +450,7 @@ export async function POST(req: NextRequest) {
       chunks_rag_utilises: null,
     });
 
-    return NextResponse.json({ relance, chunks_rag_utilises: techniques.map((t) => t.id) });
+    return NextResponse.json({ relance, chunks_rag_utilises: [] });
   }
 
   if (step === "relance2") {
@@ -502,8 +500,7 @@ export async function POST(req: NextRequest) {
       if (erreurReponse) return echecEnregistrement("sauvegarde de la réponse (seance/relance)", erreurReponse.message);
     }
 
-    const [techniques, profil, derniereSession] = await Promise.all([
-      retrieverTechniques(supabase, reponseRelance, "type_question", 3),
+    const [profil, derniereSession] = await Promise.all([
       lireProfil(supabase, user.id),
       supabase
         .from("sessions")
@@ -520,10 +517,10 @@ export async function POST(req: NextRequest) {
     let relance2: string;
     try {
       const message = await client.messages.create({
-        model: "claude-haiku-4-5-20251001",
+        model: "claude-sonnet-4-6",
         max_tokens: 80,
         system: construireSystemRelance(
-          techniques.map((t) => t.texte),
+          [],
           resumerProfilPourPrompt(profil),
           derniereSession?.resume_session ?? "",
           session.question_est_nucleaire ?? false
@@ -554,7 +551,7 @@ export async function POST(req: NextRequest) {
       chunks_rag_utilises: chunksRelance1?.length ? chunksRelance1 : null,
     });
 
-    return NextResponse.json({ relance: relance2, chunks_rag_utilises: techniques.map((t) => t.id) });
+    return NextResponse.json({ relance: relance2, chunks_rag_utilises: [] });
   }
 
   if (step === "fragment") {
@@ -615,26 +612,12 @@ export async function POST(req: NextRequest) {
       { question: relance2, reponse: reponseRelance2 },
     ];
 
-    // Recherche des fragments passés du même narrateur pour donner à Sonnet
-    // du fil (continuité inter-séances) — silencieux si pas d'embedding dispo.
-    let contexteMemoire = "";
-    const embeddingRequete = await embedText(`${reponse} ${reponseRelance} ${reponseRelance2}`);
-    if (embeddingRequete) {
-      const { data: souvenirs } = await supabase.rpc("match_fragments", {
-        query_embedding: embeddingRequete,
-        match_user_id: user.id,
-        match_count: 3,
-      });
-      if (souvenirs?.length) {
-        contexteMemoire = `\n\nFragments d'une séance précédente, pour mémoire (ne les répète pas, tisse un lien si naturel, sinon ignore-les) :\n${souvenirs
-          .map((s: { texte: string }) => `— ${s.texte}`)
-          .join("\n")}`;
-      }
-    }
-
+    // Les anciens souvenirs ne sont plus transmis à la rédaction (11/12/2026,
+    // test de bout en bout) : des faits d'une autre séance passaient dans le
+    // récit. Un récit = ce qui a été dit pendant cette séance.
     let fragment: string;
     try {
-      fragment = await composerFragment(client, { tours, contexteMemoire });
+      fragment = await composerFragment(client, { tours });
     } catch (e) {
       if (e instanceof MatiereInsuffisante) {
         // Garde-fou (12/11/2026) : rien n'entre dans le livre. Séance

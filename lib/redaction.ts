@@ -7,13 +7,13 @@
 
 import Anthropic from "@anthropic-ai/sdk";
 import { SYSTEM_FRAGMENT } from "./prompts";
+import { contientCommentaireIA, extraireRecit, rappelRetrait } from "./refus";
 import { estMessageSansSouvenir, MatiereInsuffisante } from "./garde-fou";
 
 export type Tour = { question: string; reponse: string };
 
 export type EchangeBrut = {
   tours: Tour[];
-  contexteMemoire?: string;
   // Régénération ciblée (décision du 20 juillet 2026) : le narrateur peut
   // préciser ce qui ne sonne pas juste sans savoir corriger lui-même le
   // texte. Reste bordé par SYSTEM_FRAGMENT — n'autorise aucun ajout de
@@ -31,6 +31,8 @@ export async function composerFragment(client: Anthropic, echange: EchangeBrut):
   const blocInstruction = echange.instruction?.trim()
     ? `\n\nLe narrateur a demandé à recomposer ce fragment avec cette précision (n'invente rien au-delà des tours ci-dessus, utilise-la seulement pour mieux cadrer la composition) : ${echange.instruction.trim()}`
     : "";
+
+  const rappel = rappelRetrait(echange.tours.map((t) => t.reponse));
 
   // Test vocal du 31/10/2026 : trois souvenirs sur trois finissaient en
   // pleine phrase (« …avant que tout »), l'ancienne consigne « Dernier mot :
@@ -51,7 +53,7 @@ export async function composerFragment(client: Anthropic, echange: EchangeBrut):
       messages: [
         {
           role: "user",
-          content: `${formaterTours(echange.tours)}${echange.contexteMemoire ?? ""}${blocInstruction}`,
+          content: `${formaterTours(echange.tours)}${blocInstruction}${rappel}`,
         },
       ],
     });
@@ -63,14 +65,18 @@ export async function composerFragment(client: Anthropic, echange: EchangeBrut):
       // on le rejette explicitement plutôt que de le faire passer pour fini.
       throw new Error("composerFragment: fragment tronqué par max_tokens, rejeté");
     }
-    const texte = (message.content[0] as { type: string; text: string }).text.trim();
+    const brut = (message.content[0] as { type: string; text: string }).text.trim();
+    // Demande de retrait : l'IA note d'abord ce qu'elle retire, puis écrit le
+    // récit entre balises. Sans balises, on recompose plutôt que de risquer
+    // d'enregistrer ses notes.
+    const texte = rappel ? extraireRecit(brut) ?? "" : brut;
     // Garde-fou (12/11/2026) : jamais de message de l'IA enregistré comme souvenir.
-    if (estMessageSansSouvenir(texte)) {
+    if (texte && estMessageSansSouvenir(texte)) {
       console.error("composerFragment: pas assez de matière, aucun souvenir composé", { tours: echange.tours.length });
       throw new MatiereInsuffisante();
     }
-    if (finitParUnePonctuation(texte)) return texte;
-    console.error("composerFragment: fragment sans ponctuation finale", { essai });
+    if (finitParUnePonctuation(texte) && !contientCommentaireIA(texte)) return texte;
+    console.error("composerFragment: fragment inachevé ou commenté", { essai });
     if (essai >= 2) throw new Error("composerFragment: fragment inachevé, rejeté");
   }
 }
