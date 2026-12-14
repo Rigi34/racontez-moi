@@ -19,7 +19,7 @@ chargerEnvLocal();
 
 const supabase = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 
-const LIGNE_QUESTION = /^(\d+)\.\s\[([A-Q])\.\s([^\]]+)\]\s(?:\[N\]\s)?(.+)$/;
+const LIGNE_QUESTION = /^(\d+)\.\s\[([A-S])\.\s([^\]]+)\]\s(?:\[N\]\s)?(.+)$/;
 
 type LigneBanque = {
   numero: number;

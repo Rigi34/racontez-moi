@@ -221,3 +221,29 @@ Format : N. [Section] (marqueur [N] si applicable) texte exact de la question.
 210. [D. Entrée dans la vie adulte, études, indépendance] Comment avez-vous géré, pour la première fois, votre propre argent au quotidien — payer un loyer, faire les courses, boucler une fin de mois ?
 211. [D. Entrée dans la vie adulte, études, indépendance] Quels amis vous êtes-vous faits pendant vos études ou vos débuts professionnels, et lesquels sont restés dans votre vie ?
 212. [D. Entrée dans la vie adulte, études, indépendance] Comment avez-vous vécu la solitude, ou au contraire la liberté, d'être enfin responsable de vous-même ?
+
+<!-- 14/12/2026 : sections R et S, propres aux livres à thème « Un être cher disparu » et « L'arrivée d'un enfant » (jamais posées dans le parcours « toute la vie »), validées par Régis. -->
+213. [R. Un être cher disparu] Qui était cette personne pour vous, et comment la présenteriez-vous à quelqu'un qui ne l'a pas connue ?
+214. [R. Un être cher disparu] Quel est votre plus ancien souvenir avec elle ?
+215. [R. Un être cher disparu] Quel geste, quelle habitude, quelle expression lui ressemblaient le plus ?
+216. [R. Un être cher disparu] Racontez une journée ordinaire passée ensemble.
+217. [R. Un être cher disparu] Quel moment heureux avec elle aimeriez-vous que personne n'oublie ?
+218. [R. Un être cher disparu] Qu'est-ce qu'elle vous a appris, peut-être sans le vouloir ?
+219. [R. Un être cher disparu] Y a-t-il quelque chose que vous voulez raconter de la période où vous l'avez perdue ? Vous pouvez aussi passer cette question.
+220. [R. Un être cher disparu] Qui a été présent pour vous à ce moment-là, et qu'a-t-il fait ou dit ?
+221. [R. Un être cher disparu] Qu'avez-vous gardé d'elle : un objet, une recette, une phrase ?
+222. [R. Un être cher disparu] Dans quels moments vous semble-t-elle encore proche aujourd'hui ?
+223. [R. Un être cher disparu] Qu'aimeriez-vous que vos enfants ou petits-enfants sachent d'elle ?
+224. [R. Un être cher disparu] [N] Si vous pouviez lui raconter quelque chose aujourd'hui, que lui diriez-vous ?
+225. [S. L'arrivée d'un enfant] Comment avez-vous appris que vous alliez devenir parent ?
+226. [S. L'arrivée d'un enfant] À qui l'avez-vous annoncé en premier, et comment ?
+227. [S. L'arrivée d'un enfant] Comment se sont passés les mois d'attente : les préparatifs, la chambre, les prénoms envisagés ?
+228. [S. L'arrivée d'un enfant] Comment avez-vous choisi son prénom ?
+229. [S. L'arrivée d'un enfant] Racontez le jour de sa naissance, ou de son arrivée chez vous, tel que vous vous en souvenez.
+230. [S. L'arrivée d'un enfant] Quel a été votre premier moment seul avec lui ou elle ?
+231. [S. L'arrivée d'un enfant] Qui est venu le voir en premier, et qu'est-ce qu'on a dit ?
+232. [S. L'arrivée d'un enfant] Comment étaient les premières nuits, les premières semaines à la maison ?
+233. [S. L'arrivée d'un enfant] Quel « premier » vous a le plus marqué : premier sourire, premier mot, premiers pas ?
+234. [S. L'arrivée d'un enfant] Qu'est-ce qui a changé dans votre vie, dans votre couple ou dans votre famille ?
+235. [S. L'arrivée d'un enfant] Qu'avez-vous découvert de vous-même, cette première année ?
+236. [S. L'arrivée d'un enfant] [N] Que voudriez-vous qu'il ou elle sache un jour de son arrivée dans votre vie ?

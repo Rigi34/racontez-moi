@@ -42,7 +42,7 @@ describe("parcours dans la banque de questions", () => {
       for (const s of SECTIONS_APRES_OUVERTURE) {
         const qs = posees.filter((q) => q.section === s);
         expect(qs.map((q) => q.est_nucleaire)).toEqual([false, false, false, true]);
-        if (!["D", "E", "M"].includes(s)) {
+        if (!["D", "E", "I", "M"].includes(s)) { // I : 110 placée en tête (14/12/2026)
           const n = qs.slice(0, 3).map((q) => q.numero);
           expect(n).toEqual([...n].sort((a, b) => a - b));
         }
@@ -94,5 +94,12 @@ describe("ordre dans un thème", () => {
     expect(questionDansLOrdre(banque, ["D", "E"], new Map([["D", new Set(["q29"])]]))?.numero).toBe(30);
     expect(questionDansLOrdre(banque, ["D", "E"], new Map([["D", new Set(["q29", "q30"])]]))?.numero).toBe(56);
     expect(questionDansLOrdre(banque, ["D"], new Map([["D", new Set(["q29", "q30"])]]))).toBeNull();
+  });
+});
+
+describe("thèmes à part (R, S)", () => {
+  it("ne sont jamais dans le parcours « toute la vie »", () => {
+    expect(SECTIONS_APRES_OUVERTURE).not.toContain("R");
+    expect(SECTIONS_APRES_OUVERTURE).not.toContain("S");
   });
 });
