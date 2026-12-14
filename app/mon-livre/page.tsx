@@ -134,7 +134,12 @@ export default async function MonLivrePage() {
                   Votre manuscrit fait {nombrePages} page{nombrePages > 1 ? "s" : ""} pour l&apos;instant — il en faut au moins {PAGES_MINIMUM_RELIE} pour un livre relié. Continuez vos séances, l&apos;impression sera possible dès que vous y serez.
                 </p>
               ) : (
-                <BoutonCommande adresseRemplie={!!adresse} nombreRetires={nombreRetires ?? 0} />
+                <>
+                  <p className="font-sans text-base text-encre leading-relaxed">
+                    Votre livre peut déjà être imprimé. Pas besoin d&apos;aller plus loin : vous pouvez le commander maintenant, ou continuer à raconter, à votre rythme.
+                  </p>
+                  <BoutonCommande adresseRemplie={!!adresse} nombreRetires={nombreRetires ?? 0} />
+                </>
               )}
             </div>
           </div>

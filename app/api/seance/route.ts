@@ -14,6 +14,7 @@ import {
   extrairePrenom,
 } from "@/lib/profil-narrateur";
 import { prochaineQuestionBanque, titreSection, TITRE_SECTION_A } from "@/lib/banque-questions";
+import { lireTheme, sectionsDuTheme } from "@/lib/themes";
 import { composerFragment, genererResumeSession } from "@/lib/redaction";
 import { MatiereInsuffisante, relanceSure } from "@/lib/garde-fou";
 import { calculerProgression } from "@/lib/progression";
@@ -61,6 +62,30 @@ async function choisirQuestionOuverture(supabase: Awaited<ReturnType<typeof crea
         estNucleaire: false,
         type: "prenom" as const,
       };
+    }
+    // Livre à thème sans la petite enfance (métier, amour…) : la première
+    // question vient directement du thème (cf. lib/themes.ts). Et si la
+    // première question a déjà été passée, on ne la repropose pas : avant le
+    // 14/12/2026, elle revenait sans fin tant qu'aucun souvenir n'existait.
+    const [duTheme, { count: initialeDejaPosee }] = await Promise.all([
+      lireTheme(supabase, userId).then(sectionsDuTheme),
+      supabase
+        .from("sessions")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId)
+        .eq("question_ouverture", QUESTION_INITIALE),
+    ]);
+    if ((duTheme && !duTheme.includes("A")) || (initialeDejaPosee ?? 0) > 0) {
+      const pickTheme = await prochaineQuestionBanque(supabase, userId);
+      if (pickTheme) {
+        return {
+          question: pickTheme.texte,
+          sectionOuverture: pickTheme.section,
+          titreSectionOuverture: pickTheme.titre_section,
+          estNucleaire: pickTheme.est_nucleaire,
+          type: "normale" as const,
+        };
+      }
     }
     return {
       question: QUESTION_INITIALE,

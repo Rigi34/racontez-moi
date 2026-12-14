@@ -6,6 +6,7 @@
 // partir de la 2e séance, sur toutes les sections.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { lireTheme, sectionsDuTheme } from "./themes";
 
 // P (lignée/transmission) placée en dernier plutôt que Q (argent/matériel) —
 // correction du 29/07/2026 suite à l'audit des 14 ouvrages de référence :
@@ -70,18 +71,22 @@ const place = (q: QuestionBanque) => PLACE[q.numero] ?? q.numero;
 // manque. Tours suivants : quatre questions de plus par section, dans
 // l'ordre, jusqu'à épuisement de la banque (avant le 11/12/2026, le second
 // tour restait bloqué sur la première section).
-export function choisirSection(parSection: Map<string, Set<string>>, totaux: Map<string, number>): string | null {
+export function choisirSection(
+  parSection: Map<string, Set<string>>,
+  totaux: Map<string, number>,
+  sections: readonly string[] = SECTIONS_APRES_OUVERTURE
+): string | null {
   const posees = (s: string) => parSection.get(s)?.size ?? 0;
   const total = (s: string) => totaux.get(s) ?? 0;
-  const tourMax = Math.ceil(Math.max(0, ...SECTIONS_APRES_OUVERTURE.map(total)) / QUESTIONS_CIBLE_PAR_SECTION);
+  const tourMax = Math.ceil(Math.max(0, ...sections.map(total)) / QUESTIONS_CIBLE_PAR_SECTION);
   for (let tour = 1; tour <= tourMax; tour++) {
     const incomplete = (s: string) => posees(s) < Math.min(total(s), tour * QUESTIONS_CIBLE_PAR_SECTION);
     let debut = 0;
-    SECTIONS_APRES_OUVERTURE.forEach((s, i) => {
+    sections.forEach((s, i) => {
       if (posees(s) > (tour - 1) * QUESTIONS_CIBLE_PAR_SECTION) debut = i;
     });
     const suivante =
-      SECTIONS_APRES_OUVERTURE.slice(debut).find(incomplete) ?? SECTIONS_APRES_OUVERTURE.find(incomplete);
+      sections.slice(debut).find(incomplete) ?? sections.find(incomplete);
     if (suivante) return suivante;
   }
   return null;
@@ -123,6 +128,22 @@ export function choisirQuestion(
   return triees.find((q) => !dejaPosees.has(q.texte)) ?? tirer(triees);
 }
 
+// Première question pas encore posée, section après section, dans l'ordre.
+export function questionDansLOrdre(
+  banque: QuestionBanque[],
+  sections: readonly string[],
+  parSection: Map<string, Set<string>>
+): QuestionBanque | null {
+  for (const section of sections) {
+    const dejaPosees = parSection.get(section) ?? new Set<string>();
+    const libre = banque
+      .filter((q) => q.section === section && !dejaPosees.has(q.texte))
+      .sort((a, b) => place(a) - place(b))[0];
+    if (libre) return libre;
+  }
+  return null;
+}
+
 export async function prochaineQuestionBanque(
   supabase: SupabaseClient,
   userId: string
@@ -131,18 +152,31 @@ export async function prochaineQuestionBanque(
   // pas reproposer immédiatement la même question dans une section — mais
   // pas pour la progression (cf. lib/progression.ts, qui ne garde que les
   // séances "completed").
-  const [parSection, { data }] = await Promise.all([
+  const [parSection, { data }, theme] = await Promise.all([
     questionsDistinctesParSection(supabase, userId),
     supabase.from("banque_questions").select("numero, section, titre_section, texte, est_nucleaire"),
+    lireTheme(supabase, userId),
   ]);
+  // Livre à thème : seules les sections du thème, dans l'ordre de la vie.
+  const duTheme = sectionsDuTheme(theme);
+  const sections = duTheme ? SECTIONS_APRES_OUVERTURE.filter((s) => duTheme.includes(s)) : SECTIONS_APRES_OUVERTURE;
   const banque = ((data ?? []) as QuestionBanque[]).filter((q) => !NUMEROS_ECARTES.has(q.numero));
   if (!banque.length) return null;
 
   const totaux = new Map<string, number>();
   for (const q of banque) totaux.set(q.section, (totaux.get(q.section) ?? 0) + 1);
 
+  // Livre à thème : chaque section est racontée en entier, question après
+  // question dans l'ordre de la vie, avant de passer à la suivante (le tirage
+  // par tiers d'une vie entière faisait passer « premier rendez-vous » avant
+  // « comment vous êtes-vous rencontrés », 14/12/2026).
+  if (duTheme) {
+    const suivante = questionDansLOrdre(banque, sections, parSection);
+    if (suivante) return suivante;
+  }
+
   // Banque épuisée : on repart du début plutôt que de ne plus rien proposer.
-  const section = choisirSection(parSection, totaux) ?? SECTIONS_APRES_OUVERTURE[0];
+  const section = choisirSection(parSection, totaux, sections) ?? sections[0];
   return choisirQuestion(
     banque.filter((q) => q.section === section),
     parSection.get(section) ?? new Set<string>()

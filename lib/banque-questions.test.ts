@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { choisirQuestion, choisirSection, SECTIONS_APRES_OUVERTURE, type QuestionBanque } from "./banque-questions";
+import { choisirQuestion, choisirSection, questionDansLOrdre, SECTIONS_APRES_OUVERTURE, type QuestionBanque } from "./banque-questions";
 
 // La vraie banque, pour vérifier un parcours entier.
 const banque: QuestionBanque[] = readFileSync("scripts/data/banque-205-questions.md", "utf-8")
@@ -67,5 +67,32 @@ describe("parcours dans la banque de questions", () => {
   it("revient compléter la petite enfance une fois arrivé au bout", () => {
     const fini = new Map(SECTIONS_APRES_OUVERTURE.slice(1).map((s) => [s, new Set(["1", "2", "3", "4"])]));
     expect(choisirSection(fini, totaux)).toBe("A");
+  });
+});
+
+describe("livre à thème", () => {
+  it("ne choisit que dans les sections du thème, dans l'ordre", () => {
+    const totaux = new Map(SECTIONS_APRES_OUVERTURE.map((s) => [s, 10]));
+    const metier = ["D", "F"];
+    expect(choisirSection(new Map(), totaux, metier)).toBe("D");
+    const dFaite = new Map([["D", new Set(["1", "2", "3", "4"])]]);
+    expect(choisirSection(dFaite, totaux, metier)).toBe("F");
+    const deuxFaites = new Map([
+      ["D", new Set(["1", "2", "3", "4"])],
+      ["F", new Set(["1", "2", "3", "4"])],
+    ]);
+    expect(choisirSection(deuxFaites, totaux, metier)).toBe("D");
+  });
+});
+
+describe("ordre dans un thème", () => {
+  const q = (numero: number, section: string): QuestionBanque => ({ numero, section, titre_section: section, texte: `q${numero}`, est_nucleaire: false });
+  const banque = [q(58, "E"), q(56, "E"), q(206, "E"), q(57, "E"), q(30, "D"), q(29, "D")];
+  it("pose les questions une à une, dans l'ordre, section après section", () => {
+    expect(questionDansLOrdre(banque, ["E"], new Map())?.numero).toBe(56);
+    expect(questionDansLOrdre(banque, ["E"], new Map([["E", new Set(["q56", "q57", "q58"])]]))?.numero).toBe(206);
+    expect(questionDansLOrdre(banque, ["D", "E"], new Map([["D", new Set(["q29"])]]))?.numero).toBe(30);
+    expect(questionDansLOrdre(banque, ["D", "E"], new Map([["D", new Set(["q29", "q30"])]]))?.numero).toBe(56);
+    expect(questionDansLOrdre(banque, ["D"], new Map([["D", new Set(["q29", "q30"])]]))).toBeNull();
   });
 });
