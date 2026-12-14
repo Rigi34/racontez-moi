@@ -89,6 +89,7 @@ vi.mock("@/lib/redaction", () => ({
   composerFragment: composerFragmentMock,
   genererResumeSession: vi.fn().mockResolvedValue("Résumé."),
 }));
+vi.mock("@/lib/themes", () => ({ lireTheme: vi.fn().mockResolvedValue("vie"), sectionsDuTheme: vi.fn().mockReturnValue(null) }));
 vi.mock("@/lib/profil-narrateur", () => ({
   lireProfil: vi.fn().mockResolvedValue(null),
   resumerProfilPourPrompt: vi.fn(),

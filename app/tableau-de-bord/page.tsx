@@ -4,6 +4,8 @@ import Link from "next/link"
 import GestionCompte from "./GestionCompte"
 import FragmentCard from "./FragmentCard"
 import FondVivant from "@/app/components/FondVivant"
+import ChoixTheme from "./ChoixTheme"
+import { estTheme } from "@/lib/themes"
 
 export default async function TableauDeBord() {
   const supabase = await createClient()
@@ -17,7 +19,7 @@ export default async function TableauDeBord() {
       .select("id, texte, statut, created_at, session:sessions(question_ouverture)")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false }),
-    supabase.from("profil_narrateur").select("prenom_choisi").eq("user_id", user.id).maybeSingle(),
+    supabase.from("profil_narrateur").select("prenom_choisi, theme").eq("user_id", user.id).maybeSingle(),
   ])
 
   const nombreSeances = fragments?.length ?? 0
@@ -26,6 +28,7 @@ export default async function TableauDeBord() {
   // Jamais utilisé dans les relances IA (choix de Régis, 29/07/2026) —
   // uniquement pour personnaliser l'interface.
   const prenom = profil?.prenom_choisi?.trim() || null
+  const theme = estTheme(profil?.theme) ? profil.theme : "vie"
 
   return (
     <div className="relative isolate min-h-screen bg-papier flex flex-col">
@@ -61,6 +64,8 @@ export default async function TableauDeBord() {
             {user.email}
           </p>
         </div>
+
+        <ChoixTheme initial={theme} />
 
         {nombreSeances === 0 ? (
           <div className="bg-sauge border border-grege p-8 text-center space-y-4">
