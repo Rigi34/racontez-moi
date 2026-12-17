@@ -7,6 +7,7 @@ import EnTeteSite from "./components/EnTeteSite";
 import BarreCTAMobile from "./components/BarreCTAMobile";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "./components/EmplacementPreuve";
 import SectionThemes from "./components/SectionThemes";
+import VideoCommentCaMarche from "./components/VideoCommentCaMarche";
 import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
 import { SectionDeLaVoixAuLivre, SectionVotreLivre, VisuelLivre } from "./components/livre/PresentationLivre";
@@ -231,8 +232,8 @@ export default function Home() {
                 ▶
               </span>
               <span className="flex flex-col leading-tight">
-                <span className="font-sans text-sm font-semibold">Voir la présentation</span>
-                <span className="font-sans text-xs text-grege">2&nbsp;min&nbsp;44, sous-titrée</span>
+                <span className="font-sans text-sm font-semibold">Tout commence ici</span>
+                <span className="font-sans text-xs text-grege">La visite guidée, 4&nbsp;minutes</span>
               </span>
               <span aria-hidden="true" className="onde-pastille ml-1 flex h-[18px] items-end gap-[3px]">
                 <i />
@@ -270,7 +271,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── LA PRÉSENTATION (vidéo, 12/10/2026) ───────────────────────
+      {/* ─── LA VISITE GUIDÉE (vidéo unique, 17/12/2026) ───────────────────────
           Facultative : elle accompagne le texte, ne le remplace pas. Pas de
           lecture automatique, rien n'est chargé avant le clic (preload="none"),
           image d'attente et sous-titres. Fichier servi par le site lui-même
@@ -278,28 +279,9 @@ export default function Home() {
       <section id="presentation" className="relative px-6 pb-16 md:pb-24 scroll-mt-6">
         <div className="max-w-4xl mx-auto">
           <p className="font-sans text-center text-encre/70 text-xs tracking-widest uppercase mb-6">
-            La présentation, en images
+            Tout commence ici
           </p>
-          <div className="relative aspect-video overflow-hidden rounded-sm bg-encre shadow-sm">
-            <video
-              className="absolute inset-0 h-full w-full"
-              controls
-              preload="none"
-              playsInline
-              poster="/video/racontez-moi-presentation.jpg"
-            >
-              <source src="/video/racontez-moi-presentation.mp4" type="video/mp4" />
-              <track
-                kind="subtitles"
-                src="/video/racontez-moi-presentation.fr.vtt"
-                srcLang="fr"
-                label="Français"
-              />
-            </video>
-          </div>
-          <p className="mt-3 font-sans text-[11px] text-grege text-center">
-            Musique&nbsp;: «&nbsp;Effervescence&nbsp;», Scott Buckley (CC&nbsp;BY&nbsp;4.0) · Images d&apos;ambiance&nbsp;: Pexels
-          </p>
+          <VideoCommentCaMarche />
         </div>
       </section>
       </div>
@@ -628,7 +610,7 @@ function EncartEcoute() {
           ))}
         </ul>
         <p className="mt-4 font-sans text-sm">
-          <Link href="/fonctionnement#video" className={lienDiscret}>
+          <Link href="#presentation" className={lienDiscret}>
             Comment ça marche, en vidéo (4 minutes)
           </Link>
         </p>

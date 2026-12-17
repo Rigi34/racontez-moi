@@ -2,16 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Vidéo « Comment ça marche » (30/11/2026, validée par Régis) : servie par le
-// site lui-même comme celle de l'accueil (pas de YouTube, pas de cookies
-// tiers), rien n'est chargé avant le clic, sous-titres affichés d'office
-// (public âgé). Sous la vidéo, quatre gros boutons pour aller directement à
-// une partie : utile pour qui revoit la vidéo pour un seul point.
+// La vidéo unique du site (17/12/2026) : présentation, fonctionnement et
+// thèmes en une seule visite guidée, sur l'accueil et sur /fonctionnement.
+// Servie par le site lui-même (pas de YouTube, pas de cookies tiers), rien
+// n'est chargé avant le clic, sous-titres affichés d'office (public âgé).
+// Sous la vidéo, de gros boutons pour aller directement à une partie.
 const CHAPITRES = [
-  { titre: "La méthode", debut: 27.2 },
-  { titre: "La séance", debut: 42.8 },
-  { titre: "Votre espace", debut: 116.8 },
-  { titre: "Le livre", debut: 195.2 },
+  { titre: "Choisir", debut: 31.2 },
+  { titre: "Raconter", debut: 58.1 },
+  { titre: "Qui questionne ?", debut: 99 },
+  { titre: "Votre page", debut: 127.9 },
+  { titre: "Le livre", debut: 207.8 },
+  { titre: "L'offrir", debut: 222.2 },
 ] as const;
 
 const minutes = (s: number) => {
@@ -60,10 +62,10 @@ export default function VideoCommentCaMarche() {
           controls
           preload="none"
           playsInline
-          poster="/video/comment-ca-marche.jpg"
+          poster="/video/visite-guidee.jpg"
         >
-          <source src="/video/comment-ca-marche.mp4" type="video/mp4" />
-          <track kind="subtitles" src="/video/comment-ca-marche.fr.vtt" srcLang="fr" label="Français" default />
+          <source src="/video/visite-guidee.mp4" type="video/mp4" />
+          <track kind="subtitles" src="/video/visite-guidee.fr.vtt" srcLang="fr" label="Français" default />
         </video>
       </div>
       <nav aria-label="Aller directement à une partie de la vidéo" className="mt-4">
@@ -88,8 +90,8 @@ export default function VideoCommentCaMarche() {
         </div>
       </nav>
       <p className="mt-4 font-sans text-[11px] text-grege">
-        Voix de synthèse (Adrien) · Musique&nbsp;: «&nbsp;Opalescent&nbsp;», Eugenio Mininni (Mixkit) · Écrans
-        d&apos;un compte de démonstration
+        Voix de synthèse (Victoria) · Musique&nbsp;: «&nbsp;Sweet September&nbsp;», Arulo (Mixkit) · Images
+        d&apos;ambiance&nbsp;: Pexels · Écrans d&apos;un compte de démonstration
       </p>
     </div>
   );
