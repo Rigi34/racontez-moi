@@ -70,12 +70,10 @@ body {
   }
 }
 
-/* Scène de séance (refonte du 24 juillet 2026, affinée le 24 juillet suite
-   au retour du Révélateur) — photo d'ambiance dans la zone d'enregistrement/
-   d'écoute uniquement, jamais sur la page d'accueil (déjà utilisée là en
-   petit format dans "Objets de mémoire"). Recadrée et zoomée pour que le
-   téléphone (bas-gauche de la photo source) sorte quasiment du cadre visible
-   — on garde la fenêtre et la silhouette, pas l'objet. */
+/* Scène de séance : photo d'ambiance très adoucie derrière le micro. Depuis le
+   17/12/2026 (Régis), la lumière dans des rideaux (Pexels 7114134) remplace la
+   femme de dos au téléphone : aucune personne à qui se comparer, et l'image
+   couvre tout le cadre sur téléphone. */
 .stage {
   position: relative;
   overflow: hidden;
@@ -85,12 +83,12 @@ body {
 .stage-photo {
   position: absolute;
   inset: 0;
-  background-image: url(/objet-2-laseance.webp);
-  background-size: 190%;
+  background-image: url(/fond-ecoute-rideaux.webp);
+  background-size: cover;
   background-repeat: no-repeat;
-  background-position: 68% 12%;
-  filter: blur(2px) saturate(0.65);
-  opacity: 0.8;
+  background-position: 40% 50%;
+  filter: blur(1.5px) saturate(0.9);
+  opacity: 0.9;
   pointer-events: none;
   transition: opacity 1s ease, filter 1s ease;
 }
@@ -105,7 +103,7 @@ body {
   position: absolute;
   inset: 0;
   background: var(--veil-tint, #FAF8F3);
-  opacity: 0.7;
+  opacity: 0.66;
   pointer-events: none;
   transition: opacity 1s ease, background 1.5s ease;
 }

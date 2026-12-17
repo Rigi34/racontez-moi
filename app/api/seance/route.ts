@@ -15,6 +15,7 @@ import {
 } from "@/lib/profil-narrateur";
 import { prochaineQuestionBanque, themesProposes, titreSection, TITRE_SECTION_A } from "@/lib/banque-questions";
 import { lireTheme, sectionsDuTheme } from "@/lib/themes";
+import { CARTES_THEMES } from "@/lib/cartes-themes";
 import { composerFragment, genererResumeSession } from "@/lib/redaction";
 import { MatiereInsuffisante, relanceSure } from "@/lib/garde-fou";
 import { calculerProgression } from "@/lib/progression";
@@ -30,14 +31,17 @@ type TranscriptEntry = { role: string; text: string };
 // cf. lib/banque-questions.ts) — partagé entre "start" (nouvelle séance) et
 // "passer" (question actuelle abandonnée sans réponse).
 async function choisirQuestionOuverture(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
-  const { count: nombreFragments } = await supabase
-    .from("fragments")
-    .select("id", { count: "exact", head: true })
-    .eq("user_id", userId);
+  const [{ count: nombreFragments }, themeChoisi] = await Promise.all([
+    supabase.from("fragments").select("id", { count: "exact", head: true }).eq("user_id", userId),
+    lireTheme(supabase, userId),
+  ]);
 
-  if ((nombreFragments ?? 0) === 0) {
-    // "Pour qui racontez-vous ?" — posée une seule fois, avant même
-    // QUESTION_INITIALE (ajout du 29/07/2026, cf. lib/profil-narrateur.ts).
+  // « Pour qui » et le prénom : après le premier souvenir, et non plus avant
+  // (17/12/2026, accord de Régis). Posées d'entrée, elles arrivaient avant que
+  // la personne ait pu raconter quoi que ce soit.
+  if ((nombreFragments ?? 0) > 0) {
+    // "Pour qui racontez-vous ?" — posée une seule fois (ajout du
+    // 29/07/2026, cf. lib/profil-narrateur.ts).
     // Type "pour_qui" signale au frontend de ne créer aucune séance tant
     // qu'elle n'a pas été répondue (cf. step "pour_qui" ci-dessous).
     const pourQui = await lirePourQui(supabase, userId);
@@ -50,8 +54,8 @@ async function choisirQuestionOuverture(supabase: Awaited<ReturnType<typeof crea
         type: "pour_qui" as const,
       };
     }
-    // "Comment aimeriez-vous qu'on vous appelle ?" — juste après, toujours
-    // avant QUESTION_INITIALE (ajout du 29/07/2026). Sert uniquement à
+    // "Comment aimeriez-vous qu'on vous appelle ?" — juste après
+    // (ajout du 29/07/2026). Sert uniquement à
     // personnaliser l'interface, jamais injecté dans les relances IA.
     const prenom = await lirePrenom(supabase, userId);
     if (prenom === null) {
@@ -63,12 +67,33 @@ async function choisirQuestionOuverture(supabase: Awaited<ReturnType<typeof crea
         type: "prenom" as const,
       };
     }
+  }
+
+  if ((nombreFragments ?? 0) === 0) {
+    // Carte touchée sur l'accueil : on commence par la question qu'elle
+    // affiche (17/12/2026), sauf si elle a déjà été posée.
+    const carte = CARTES_THEMES.find((c) => c.theme === themeChoisi);
+    if (carte) {
+      const [{ count: dejaPosee }, { data: q }] = await Promise.all([
+        supabase.from("sessions").select("id", { count: "exact", head: true }).eq("user_id", userId).eq("question_ouverture", carte.question),
+        supabase.from("banque_questions").select("section, titre_section, est_nucleaire").eq("texte", carte.question).maybeSingle(),
+      ]);
+      if (q && !dejaPosee) {
+        return {
+          question: carte.question,
+          sectionOuverture: q.section as string | null,
+          titreSectionOuverture: q.titre_section as string | null,
+          estNucleaire: q.est_nucleaire as boolean,
+          type: "normale" as const,
+        };
+      }
+    }
     // Livre à thème sans la petite enfance (métier, amour…) : la première
     // question vient directement du thème (cf. lib/themes.ts). Et si la
     // première question a déjà été passée, on ne la repropose pas : avant le
     // 14/12/2026, elle revenait sans fin tant qu'aucun souvenir n'existait.
     const [duTheme, { count: initialeDejaPosee }] = await Promise.all([
-      lireTheme(supabase, userId).then(sectionsDuTheme),
+      sectionsDuTheme(themeChoisi),
       supabase
         .from("sessions")
         .select("id", { count: "exact", head: true })
@@ -276,6 +301,7 @@ export async function POST(req: NextRequest) {
     reponseRelance?: string;
     reponseRelance2?: string;
     fresh?: boolean;
+    changement_theme?: boolean;
     duree_silence_ms?: number | null;
     chunks_rag_utilises?: string[];
   };
@@ -362,7 +388,17 @@ export async function POST(req: NextRequest) {
   // reproposer immédiatement dans la même section.
   if (step === "passer") {
     const { session_id, special } = body;
-    if (session_id) {
+    if (session_id && body.changement_theme) {
+      // Autre carte touchée avant toute réponse : la question n'a pas été
+      // passée, elle doit pouvoir revenir. On retire la séance vide.
+      await supabase
+        .from("sessions")
+        .delete()
+        .eq("id", session_id)
+        .eq("user_id", user.id)
+        .eq("status", "in_progress")
+        .eq("transcript", "[]");
+    } else if (session_id) {
       await supabase
         .from("sessions")
         .update({ status: "passee", ended_at: new Date().toISOString() })
@@ -376,7 +412,7 @@ export async function POST(req: NextRequest) {
       // est affiché. Enregistrer une réponse vide satisfait le garde-fou de
       // choisirQuestionOuverture sans forcer de réponse.
       await enregistrerPrenom(supabase, user.id, "");
-    } else {
+    } else if (special === "pour_qui") {
       await enregistrerPourQui(supabase, user.id, "");
     }
 
