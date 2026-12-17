@@ -49,6 +49,11 @@ const FAQ_ACCUEIL = [
     reponse: "Vous pouvez la passer simplement, sans justification — une autre vous sera proposée aussitôt.",
   },
   {
+    question: "Qui pourra lire ce que je raconte ?",
+    reponse:
+      "Vous, puis les personnes à qui vous donnerez votre livre. Vos souvenirs restent dans votre espace personnel : même la personne qui vous a offert Racontez-moi n'y a pas accès sans votre accord. Et vous pouvez retirer un souvenir du livre avant l'impression. Les prestataires qui transcrivent, composent et impriment sont présentés sur la page Confidentialité.",
+  },
+  {
     question: "Ils n'ont pas eu une vie si intéressante à raconter.",
     reponse:
       "Presque personne ne se sent digne d'être raconté avant qu'on lui pose les bonnes questions — c'est presque toujours faux une fois qu'on gratte. Une vie ordinaire déborde de matière ; il ne manque jamais l'histoire, seulement les bonnes questions pour la faire remonter.",
