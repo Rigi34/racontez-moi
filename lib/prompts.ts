@@ -2,13 +2,13 @@ import { rappelRefus } from "./refus";
 
 export const QUESTION_INITIALE = "Quelle est la première maison dont vous vous souvenez ?";
 
-// Posée une seule fois, avant la toute première question d'un nouveau
-// narrateur (cf. app/api/seance/route.ts, lib/profil-narrateur.ts) — ajout
+// Posée une seule fois, après le premier souvenir depuis le 17/12/2026
+// (cf. app/api/seance/route.ts, lib/profil-narrateur.ts) — ajout
 // du 29/07/2026 suite à l'audit des 14 ouvrages (Lamott, Ledoux : identifier
 // un destinataire précis dès le départ améliore la motivation à raconter).
-export const QUESTION_POUR_QUI = "Avant de commencer : pour qui racontez-vous votre histoire ?";
+export const QUESTION_POUR_QUI = "Avant de continuer : pour qui racontez-vous votre histoire ?";
 
-// Posée juste après QUESTION_POUR_QUI, toujours avant QUESTION_INITIALE —
+// Posée juste après QUESTION_POUR_QUI —
 // ajout du 29/07/2026 (Régis) : utilisé pour personnaliser l'interface
 // ("Bonjour Monique"), jamais injecté dans les relances IA elles-mêmes.
 export const QUESTION_PRENOM = "Comment aimeriez-vous qu'on vous appelle ?";

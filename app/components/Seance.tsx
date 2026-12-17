@@ -12,7 +12,8 @@ import { nomFichierAudio } from "@/lib/nom-fichier-audio";
 import { typographierFrancais } from "@/lib/typst";
 import ChoixVoix, { type Enregistrement } from "./ChoixVoix";
 import { EVENEMENT_THEME } from "./LienTheme";
-import { estTheme, sectionsDuTheme, THEMES, type Theme } from "@/lib/themes";
+import { estTheme, THEMES, type Theme } from "@/lib/themes";
+import { CARTES_THEMES } from "@/lib/cartes-themes";
 import { choixEnAttente, lierAuPassage, rangerEnregistrement } from "@/lib/voix-locale";
 
 type Phase = "chargement" | "reprise" | "question" | "relance" | "relance2" | "fragment" | "insuffisant" | "conversion" | "offerteTerminee" | "themeTermine";
@@ -447,8 +448,8 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
   const [dureeEnregistrement, setDureeEnregistrement] = useState(0);
   const [ecrireForce, setEcrireForce] = useState(false);
   // "Pour qui racontez-vous ?" puis "Comment aimeriez-vous qu'on vous
-  // appelle ?" — deux pseudo-questions posées une seule fois avant la toute
-  // première vraie question d'un nouveau narrateur (29/07/2026), sans
+  // appelle ?" — deux pseudo-questions posées une seule fois, après le
+  // premier souvenir depuis le 17/12/2026 (avant, auparavant), sans
   // séance associée : leur réponse suit le circuit normal d'enregistrement/
   // transcription de la phase "question", mais est envoyée à un step API
   // dédié plutôt qu'à "relance" (cf. submitReponse).
@@ -723,14 +724,14 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
     setPhase(phaseApresReprise);
   };
 
-  const passerQuestion = async () => {
+  const passerQuestion = async (changementTheme = false) => {
     setLoading(true);
     setError("");
     try {
       const res = await fetch("/api/seance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ step: "passer", session_id: sessionId, special: etapeSpeciale }),
+        body: JSON.stringify({ step: "passer", session_id: sessionId, special: etapeSpeciale, changement_theme: changementTheme }),
       });
       if (!res.ok) throw new Error();
       const data = await res.json();
@@ -777,9 +778,11 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
         setPhase("themeTermine");
         return;
       }
+      const etape = data.type === "pour_qui" || data.type === "prenom" ? data.type : null;
+      setEtapeSpeciale(etape);
       setSessionId(data.session_id);
       setQuestion(data.question ?? QUESTION_INITIALE_REPLI);
-      setTitreSection(data.titre_section ?? TITRE_SECTION_REPLI);
+      setTitreSection(etape ? null : data.titre_section ?? TITRE_SECTION_REPLI);
       setPagesEstimees(data.progression?.pagesEstimees ?? null);
       setPourcentageCouverture(data.progression?.pourcentageCouverture ?? 0);
       setReponse("");
@@ -833,10 +836,10 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
       await enregistrerTheme(theme);
       setThemeChoisi(theme);
       // La question affichée n'est remplacée que si rien n'a été répondu, et
-      // seulement si elle n'est pas déjà dans le thème.
-      const dejaDansTheme = question === QUESTION_INITIALE_REPLI && (sectionsDuTheme(theme)?.includes("A") ?? true);
+      // seulement si ce n'est pas déjà celle de la carte.
+      const dejaDansTheme = question === (CARTES_THEMES.find((c) => c.theme === theme)?.question ?? QUESTION_INITIALE_REPLI);
       if (phase === "question" && !etapeSpeciale && sessionId && !reponse.trim() && !isRecording && !transcribing && !dejaDansTheme) {
-        await passerQuestion();
+        await passerQuestion(true);
       }
     } catch {
       setError("Votre choix n'a pas pu être enregistré. Veuillez réessayer.");
@@ -1188,7 +1191,6 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
         {themeChoisi && themeChoisi !== "vie" && phase === "question" && (
           <p className="mb-6 text-center font-sans text-base text-encre" role="status">
             Vous avez choisi&nbsp;: <strong className="font-semibold">{typographierFrancais(THEMES[themeChoisi].libelle)}</strong>.{" "}
-            {etapeSpeciale && "D'abord, une petite question pour faire connaissance. "}
             <button
               type="button"
               onClick={() => setThemeDemande("vie")}
@@ -1257,7 +1259,7 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
             silenceVisible={silenceVisible}
             pourcentageCouverture={pourcentageCouverture}
             error={error}
-            onPasser={passerQuestion}
+            onPasser={() => passerQuestion()}
             modeInvite={modeInvite}
           />
         )}
