@@ -36,9 +36,11 @@ export async function calculerProgression(supabase: SupabaseClient, userId: stri
   // Livre à thème : avancement sur les seules sections du thème, une section
   // comptant pour trois tours de quatre questions (un thème se raconte plus
   // en profondeur) ; sans cela la barre restait presque vide (14/12/2026).
+  // Au moins 20 souvenirs en tout : c'est ce que demande un livre relié
+  // (16/12/2026) — à 12, la barre se disait pleine trop tôt.
   const duTheme = sectionsDuTheme(theme);
   if (duTheme) {
-    const cible = 3 * QUESTIONS_CIBLE_PAR_SECTION;
+    const cible = Math.max(3 * QUESTIONS_CIBLE_PAR_SECTION, Math.ceil(20 / duTheme.length));
     const avancement = duTheme.reduce((t, s) => t + Math.min(parSection.get(s)?.size ?? 0, cible) / cible, 0);
     return { pagesEstimees, pourcentageCouverture: Math.round((avancement / duTheme.length) * 100) };
   }

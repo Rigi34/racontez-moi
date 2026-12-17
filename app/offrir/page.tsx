@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import FormulaireCadeau from "./FormulaireCadeau";
 import EnTeteSite from "../components/EnTeteSite";
@@ -26,8 +27,13 @@ export default function OffrirPage() {
       {/* ─── HERO /OFFRIR ─────────────────────────────────────────────── */}
       {/* Hauteur ramenée au contenu (02/10/2026) : le min-h-[80vh] repoussait
           prix et garantie hors du premier écran mobile. */}
-      <section className="relative flex flex-col items-center justify-center px-6 pt-12 pb-16 md:pt-24 md:pb-24 text-center">
-        <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-6xl leading-[1.15] text-encre max-w-3xl mb-6">
+      {/* Paquet et étiquette (16/12/2026, idée de Régis) : la page du cadeau
+          n'avait aucune image. Dessin des fins de vidéo, vraie couverture du
+          livre d'exemple. */}
+      <section className="relative px-6 pt-12 pb-16 md:pt-24 md:pb-24 lg:pt-16 lg:pb-20">
+        <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 items-center">
+        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+        <h1 className="font-display font-normal text-4xl md:text-5xl lg:text-[3.4rem] leading-[1.15] text-encre max-w-3xl mb-6">
           Vos parents ont une histoire.
           <br />
           Offrez-leur <em className="italic text-ambre-texte">quelqu&apos;un pour la raconter.</em>
@@ -49,12 +55,26 @@ export default function OffrirPage() {
           {PRIX}, tout compris, livre relié inclus. {OFFRE_LANCEMENT} Le certificat arrive
           aussitôt après le paiement.
         </p>
+        </div>
+        <Image
+          src="/cadeau/paquet-etiquette.webp"
+          alt="Un paquet cadeau ouvert, d'où sort un livre. Sur l'étiquette : « De la part de : tes enfants. Raconté par : toi. »"
+          width={827}
+          height={925}
+          priority
+          sizes="(max-width: 1024px) 320px, 460px"
+          className="mx-auto mt-12 w-full max-w-[320px] lg:mt-0 lg:max-w-[460px] h-auto"
+        />
+        </div>
       </section>
       </div>
 
       {/* ─── LEAD ─────────────────────────────────────────────────────── */}
       <section className="bg-sauge py-20 px-6">
         <div className="max-w-2xl mx-auto space-y-6 font-serif text-lg leading-[1.85] text-encre">
+          <h2 className="font-display font-normal text-3xl md:text-4xl leading-[1.2] text-encre">
+            Pas juste des mots. <em className="italic text-[#6E4615]">Leurs mots.</em>
+          </h2>
           <p>
             On se dit toujours qu&apos;on posera les questions plus tard. Comment ils
             se sont vraiment rencontrés. À quoi ressemblait la maison de leur enfance.

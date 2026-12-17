@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
-import { choisirQuestion, choisirSection, questionDansLOrdre, SECTIONS_APRES_OUVERTURE, type QuestionBanque } from "./banque-questions";
+import { THEMES } from "./themes";
+import { choisirQuestion, choisirSection, questionDansLOrdre, SECTIONS_APRES_OUVERTURE, themesApresFin, type QuestionBanque } from "./banque-questions";
 
 // La vraie banque, pour vérifier un parcours entier.
 const banque: QuestionBanque[] = readFileSync("scripts/data/banque-205-questions.md", "utf-8")
@@ -29,7 +30,7 @@ function parcourir(n: number, parSection = new Map<string, Set<string>>()) {
 }
 
 describe("parcours dans la banque de questions", () => {
-  it("lit bien toute la banque", () => expect(banque).toHaveLength(211));
+  it("lit bien toute la banque", () => expect(banque).toHaveLength(265));
 
   it("premier tour : toutes les sections dans l'ordre, petite enfance comprise", () => {
     const suite = parcourir(68).map((q) => q.section).join("");
@@ -42,7 +43,7 @@ describe("parcours dans la banque de questions", () => {
       for (const s of SECTIONS_APRES_OUVERTURE) {
         const qs = posees.filter((q) => q.section === s);
         expect(qs.map((q) => q.est_nucleaire)).toEqual([false, false, false, true]);
-        if (!["D", "E", "I", "M"].includes(s)) { // I : 110 placée en tête (14/12/2026)
+        if (!["D", "E", "F", "G", "I", "M"].includes(s)) { // questions ajoutées, rangées par PLACE
           const n = qs.slice(0, 3).map((q) => q.numero);
           expect(n).toEqual([...n].sort((a, b) => a - b));
         }
@@ -52,8 +53,8 @@ describe("parcours dans la banque de questions", () => {
 
   it("parcours complet : chaque question une seule fois, sans blocage", () => {
     const posees = parcourir(400);
-    expect(posees).toHaveLength(211);
-    expect(new Set(posees.map((q) => q.numero)).size).toBe(211);
+    expect(posees).toHaveLength(265);
+    expect(new Set(posees.map((q) => q.numero)).size).toBe(265);
   });
 
   it("un récit déjà commencé ne repart pas à la petite enfance", () => {
@@ -101,5 +102,51 @@ describe("thèmes à part (R, S)", () => {
   it("ne sont jamais dans le parcours « toute la vie »", () => {
     expect(SECTIONS_APRES_OUVERTURE).not.toContain("R");
     expect(SECTIONS_APRES_OUVERTURE).not.toContain("S");
+  });
+});
+
+describe("fin d'un thème", () => {
+  const b = [{ section: "E", texte: "e1" }, { section: "F", texte: "f1" }, { section: "R", texte: "r1" }];
+  it("tant qu'il reste une question, rien à proposer", () => {
+    expect(themesApresFin("amour", b, new Map())).toBeNull();
+  });
+  it("toute la vie : jamais", () => {
+    expect(themesApresFin("vie", b, new Map([["E", new Set(["e1"])]]))).toBeNull();
+  });
+  it("propose seulement les thèmes où il reste des questions", () => {
+    expect(themesApresFin("amour", b, new Map([["E", new Set(["e1"])]]))).toEqual(["vie", "metier", "disparu"]);
+    expect(themesApresFin("amour", b, new Map([["E", new Set(["e1"])], ["F", new Set(["f1"])]]))).toEqual(["disparu"]);
+  });
+});
+
+describe("thèmes à une section : 30 questions", () => {
+  const toutes: QuestionBanque[] = readFileSync("scripts/data/banque-205-questions.md", "utf-8").split("\n").flatMap((l) => {
+    const m = l.match(/^(\d+)\.\s\[([A-S])\.\s([^\]]+)\]\s(?:\[N\]\s)?(.+)$/);
+    return m ? [{ numero: Number(m[1]), section: m[2], titre_section: m[3], texte: m[4], est_nucleaire: l.includes("] [N] ") }] : [];
+  });
+  it("326 questions, textes tous différents au sein d'une section", () => {
+    expect(toutes).toHaveLength(326);
+    expect(new Set(toutes.map((q) => q.section + q.texte)).size).toBe(326);
+  });
+  it.each(["E", "F", "I", "R", "S"])("%s : 30 questions, posées chacune une fois", (s) => {
+    const posees = new Set<string>();
+    const ordre: number[] = [];
+    for (let q; (q = questionDansLOrdre(toutes, [s], new Map([[s, posees]]))); posees.add(q.texte)) ordre.push(q.numero);
+    expect(ordre).toHaveLength(30);
+    if (s === "I") {
+      expect(ordre[0]).toBe(110);
+      expect(toutes.find((q) => q.numero === ordre[29])!.texte).toMatch(/^Que diriez-vous à quelqu'un/);
+    }
+  });
+});
+
+describe("tous les livres à thème", () => {
+  const n = new Map<string, number>();
+  for (const l of readFileSync("scripts/data/banque-205-questions.md", "utf-8").split("\n")) {
+    const m = l.match(/^(\d+)\.\s\[([A-S])\./);
+    if (m && m[1] !== "3") n.set(m[2], (n.get(m[2]) ?? 0) + 1);
+  }
+  it.each(Object.entries(THEMES).filter(([t]) => t !== "vie"))("%s : au moins 30 questions", (_, t) => {
+    expect((t.sections ?? []).reduce((s, x) => s + (n.get(x) ?? 0), 0)).toBeGreaterThanOrEqual(30);
   });
 });

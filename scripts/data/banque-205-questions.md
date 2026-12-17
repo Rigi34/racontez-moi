@@ -4,6 +4,8 @@ Source : Google Doc étude professionnelle (196 743 caractères), section 6.x, b
 
 Depuis, 7 questions supplémentaires (206 à 212) ont été ajoutées suite à l'audit comparant la banque aux 14 ouvrages de référence (rééquilibrage des sections E, M, D) — total actuel : 212 questions. Ces ajouts sont numérotés à la suite, sans lien avec l'ordre thématique des sections (voir `section` pour le classement réel).
 
+213 à 236 : thèmes « Un être cher disparu » (R) et « L'arrivée d'un enfant » (S), 14/12/2026. 237 à 292 : 56 questions pour que les thèmes E, F, I, R et S en comptent 24 chacun (un livre relié demande 24 pages), 16/12/2026. Leur place dans la section est donnée par PLACE (lib/banque-questions.ts). 293 à 326 : 34 de plus, pour atteindre 30 questions par thème et pouvoir en passer (17/12/2026). Total : 326.
+
 Format : N. [Section] (marqueur [N] si applicable) texte exact de la question.
 
 ---
@@ -247,3 +249,93 @@ Format : N. [Section] (marqueur [N] si applicable) texte exact de la question.
 234. [S. L'arrivée d'un enfant] Qu'est-ce qui a changé dans votre vie, dans votre couple ou dans votre famille ?
 235. [S. L'arrivée d'un enfant] Qu'avez-vous découvert de vous-même, cette première année ?
 236. [S. L'arrivée d'un enfant] [N] Que voudriez-vous qu'il ou elle sache un jour de son arrivée dans votre vie ?
+237. [E. Amour, couple, mariage] Vous souvenez-vous de votre premier grand amour ? Racontez-le, si vous le voulez.
+238. [E. Amour, couple, mariage] Où vous retrouviez-vous, au début, et que faisiez-vous ensemble ?
+239. [E. Amour, couple, mariage] Comment votre famille a-t-elle accueilli cette personne, la première fois ?
+240. [E. Amour, couple, mariage] À quoi ressemblait votre premier logement à deux ?
+241. [E. Amour, couple, mariage] Qu'est-ce qui vous faisait rire, tous les deux ?
+242. [E. Amour, couple, mariage] Comment vous disiez-vous que vous vous aimiez, avec ou sans les mots ?
+243. [E. Amour, couple, mariage] Racontez une dispute de couple dont vous pouvez sourire aujourd'hui.
+244. [E. Amour, couple, mariage] Y a-t-il une chanson, un lieu ou un objet qui vous ramène à cette histoire ?
+245. [E. Amour, couple, mariage] Quelle histoire sur vous deux vos proches aiment-ils entendre ?
+246. [E. Amour, couple, mariage] Quel conseil donneriez-vous à un jeune couple ?
+247. [F. Vie professionnelle et vocation] Vous souvenez-vous de votre première paie ? Qu'en avez-vous fait ?
+248. [F. Vie professionnelle et vocation] Qui vous a appris le métier, et comment s'y prenait cette personne ?
+249. [F. Vie professionnelle et vocation] Quelle différence y avait-il entre le métier que vous imaginiez et le vrai ?
+250. [F. Vie professionnelle et vocation] Quels bruits, quelles odeurs vous reviennent de votre lieu de travail ?
+251. [F. Vie professionnelle et vocation] Quelle anecdote de travail racontez-vous encore ?
+252. [F. Vie professionnelle et vocation] Racontez un jour de travail où tout est allé de travers.
+253. [F. Vie professionnelle et vocation] Comment votre métier a-t-il changé entre vos débuts et la fin ?
+254. [F. Vie professionnelle et vocation] Si c'était à refaire, choisiriez-vous le même métier ?
+255. [F. Vie professionnelle et vocation] Qu'est-ce que vos proches n'ont jamais vraiment compris de votre métier ?
+256. [I. Épreuves, pertes et résilience] Pensez à une période difficile que vous acceptez de raconter. À quoi ressemblait votre vie juste avant ?
+257. [I. Épreuves, pertes et résilience] Dans une période difficile, à qui avez-vous parlé en premier ?
+258. [I. Épreuves, pertes et résilience] À quoi ressemblaient vos journées, quand tout était difficile ?
+259. [I. Épreuves, pertes et résilience] Y a-t-il une inquiétude que vous avez gardée pour vous, pour ne pas alarmer vos proches ?
+260. [I. Épreuves, pertes et résilience] Quel geste, même tout petit, vous a fait du bien dans un moment difficile ?
+261. [I. Épreuves, pertes et résilience] Racontez un moment où la gentillesse de quelqu'un a beaucoup compté.
+262. [I. Épreuves, pertes et résilience] Quelle parole vous a aidé, et laquelle auriez-vous préféré ne pas entendre ?
+263. [I. Épreuves, pertes et résilience] Dans les moments difficiles, qu'est-ce qui vous faisait encore sourire ?
+264. [I. Épreuves, pertes et résilience] Après une période difficile, à quoi avez-vous senti que cela allait mieux ?
+265. [I. Épreuves, pertes et résilience] Qu'avez-vous découvert sur vous-même en traversant un moment difficile ?
+266. [I. Épreuves, pertes et résilience] Que faites-vous autrement, depuis les épreuves que vous avez traversées ?
+267. [I. Épreuves, pertes et résilience] Quelle chose simple appréciez-vous davantage qu'avant ?
+268. [I. Épreuves, pertes et résilience] Que diriez-vous à quelqu'un qui traverse aujourd'hui ce que vous avez connu ?
+269. [R. Un être cher disparu] À quoi ressemblait cette personne ? Décrivez son visage, sa voix, sa façon d'arriver quelque part.
+270. [R. Un être cher disparu] Que savez-vous de sa vie avant vous : son enfance, sa jeunesse ?
+271. [R. Un être cher disparu] Qu'est-ce qui faisait rire cette personne ?
+272. [R. Un être cher disparu] Qu'aimait-elle faire quand elle avait du temps à elle ?
+273. [R. Un être cher disparu] À quoi ressemblait l'endroit où elle vivait ?
+274. [R. Un être cher disparu] Racontez une fête ou des vacances passées avec elle.
+275. [R. Un être cher disparu] Quels étaient ses rêves, ou ses projets ?
+276. [R. Un être cher disparu] Sur quoi n'étiez-vous pas d'accord, tous les deux ?
+277. [R. Un être cher disparu] Que disaient d'elle les gens qui la connaissaient bien ?
+278. [R. Un être cher disparu] Que savez-vous d'elle que peu de gens savent ?
+279. [R. Un être cher disparu] Quel plat, quelle chanson ou quelle odeur vous la rappelle ?
+280. [R. Un être cher disparu] Avez-vous une habitude ou une tradition pour penser à elle ?
+281. [S. L'arrivée d'un enfant] Comment imaginiez-vous la vie de parent, avant son arrivée ?
+282. [S. L'arrivée d'un enfant] Quels conseils vous a-t-on donnés, et lesquels avez-vous suivis ?
+283. [S. L'arrivée d'un enfant] Qu'avez-vous ressenti en voyant cet enfant pour la première fois ?
+284. [S. L'arrivée d'un enfant] Comment s'est passé le trajet jusqu'à la maison avec lui ou elle ?
+285. [S. L'arrivée d'un enfant] Comment vos propres parents ont-ils vécu cette naissance ou cette arrivée ?
+286. [S. L'arrivée d'un enfant] À qui trouvait-on qu'il ou elle ressemblait ?
+287. [S. L'arrivée d'un enfant] Comment s'endormait-il, ou s'endormait-elle ? Aviez-vous une chanson, un geste, un rituel ?
+288. [S. L'arrivée d'un enfant] Quel moment de fatigue ou de panique vous fait sourire aujourd'hui ?
+289. [S. L'arrivée d'un enfant] Racontez son premier anniversaire, ou sa première fête de famille.
+290. [S. L'arrivée d'un enfant] Quelle petite histoire de ses premiers mois racontez-vous encore ?
+291. [S. L'arrivée d'un enfant] Quel objet gardez-vous de ses premiers mois, et pourquoi celui-là ?
+292. [S. L'arrivée d'un enfant] Quels rêves aviez-vous pour lui, ou pour elle ?
+293. [E. Amour, couple, mariage] Racontez un voyage, un week-end ou une escapade à deux.
+294. [E. Amour, couple, mariage] Comment vous partagiez-vous les tâches, à la maison ?
+295. [E. Amour, couple, mariage] Qu'est-ce que cette personne savait faire mieux que vous ?
+296. [E. Amour, couple, mariage] Quelle décision importante avez-vous prise ensemble ?
+297. [E. Amour, couple, mariage] Quel cadeau, offert ou reçu, vous a marqué dans votre histoire d'amour ?
+298. [E. Amour, couple, mariage] Vous écriviez-vous ? Racontez une lettre, un mot ou un message que vous n'avez pas oublié.
+299. [F. Vie professionnelle et vocation] Racontez votre tout premier jour dans ce métier.
+300. [F. Vie professionnelle et vocation] À quoi ressemblait votre tenue de travail, ou l'endroit où vous travailliez ?
+301. [F. Vie professionnelle et vocation] Comment se passaient les pauses, et de quoi parlait-on ?
+302. [F. Vie professionnelle et vocation] Quel client, patient, élève ou visiteur n'avez-vous jamais oublié ?
+303. [F. Vie professionnelle et vocation] Comment arriviez-vous à concilier le travail et la maison ?
+304. [F. Vie professionnelle et vocation] Avez-vous appris votre métier à quelqu'un ? Racontez.
+305. [G. Parentalité] À quoi ressemblait un matin d'école chez vous, quand vos enfants étaient petits ?
+306. [G. Parentalité] Quelles vacances en famille racontez-vous encore ?
+307. [G. Parentalité] Quelle bêtise de vos enfants vous fait rire aujourd'hui ?
+308. [G. Parentalité] Quel repas réunissait toute la famille, et qui le préparait ?
+309. [I. Épreuves, pertes et résilience] Quel lieu vous a servi de refuge dans un moment difficile ?
+310. [I. Épreuves, pertes et résilience] Quelle petite habitude vous aidait à passer la journée, quand tout allait mal ?
+311. [I. Épreuves, pertes et résilience] Avez-vous dû demander de l'aide, un jour ? Comment l'avez-vous vécu ?
+312. [I. Épreuves, pertes et résilience] Y a-t-il une musique, un livre ou une phrase qui vous a accompagné dans une période difficile ?
+313. [I. Épreuves, pertes et résilience] De quoi êtes-vous fier, dans la façon dont vous avez tenu ?
+314. [I. Épreuves, pertes et résilience] Qui avez-vous aidé, à votre tour, à traverser une épreuve ?
+315. [R. Un être cher disparu] Comment appeliez-vous cette personne, et d'où venait ce nom ou ce surnom ?
+316. [R. Un être cher disparu] Que savait-elle faire mieux que personne ?
+317. [R. Un être cher disparu] Racontez un moment drôle que vous avez vécu avec elle.
+318. [R. Un être cher disparu] Quelle était sa place dans la famille, ou parmi ses amis ?
+319. [R. Un être cher disparu] Quel obstacle avait-elle surmonté dans sa vie ?
+320. [R. Un être cher disparu] Qu'y a-t-il d'elle en vous, aujourd'hui ?
+321. [S. L'arrivée d'un enfant] Où habitiez-vous quand cet enfant est arrivé, et à quoi ressemblait la maison ?
+322. [S. L'arrivée d'un enfant] Quelle était votre plus grande inquiétude, avant son arrivée ?
+323. [S. L'arrivée d'un enfant] Quel objet aviez-vous préparé pour lui ou pour elle, et d'où venait-il ?
+324. [S. L'arrivée d'un enfant] Comment les autres enfants de la famille l'ont-ils accueilli ?
+325. [S. L'arrivée d'un enfant] Qui vous a aidé dans les premiers mois, et comment ?
+326. [S. L'arrivée d'un enfant] Que se passait-il dans le monde, ou dans votre vie, l'année de son arrivée ?
