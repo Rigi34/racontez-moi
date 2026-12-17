@@ -6,6 +6,7 @@ import FAQAccordion from "./components/FAQAccordion";
 import EnTeteSite from "./components/EnTeteSite";
 import BarreCTAMobile from "./components/BarreCTAMobile";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "./components/EmplacementPreuve";
+import SectionThemes from "./components/SectionThemes";
 import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
 import { SectionDeLaVoixAuLivre, SectionVotreLivre, VisuelLivre } from "./components/livre/PresentationLivre";
@@ -337,6 +338,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <SectionThemes />
 
       {/* ─── LE VERROU NARRATIF (épigraphe + texte découpé) ──────────── */}
       <section className="py-16 md:py-24 px-6 bg-blanc">

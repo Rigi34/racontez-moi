@@ -11,13 +11,21 @@ import CaseConsentement from "./CaseConsentement";
 import { nomFichierAudio } from "@/lib/nom-fichier-audio";
 import { typographierFrancais } from "@/lib/typst";
 import ChoixVoix, { type Enregistrement } from "./ChoixVoix";
+import { EVENEMENT_THEME } from "./LienTheme";
+import { estTheme, sectionsDuTheme, THEMES, type Theme } from "@/lib/themes";
 import { choixEnAttente, lierAuPassage, rangerEnregistrement } from "@/lib/voix-locale";
 
-type Phase = "chargement" | "reprise" | "question" | "relance" | "relance2" | "fragment" | "insuffisant" | "conversion" | "offerteTerminee";
+type Phase = "chargement" | "reprise" | "question" | "relance" | "relance2" | "fragment" | "insuffisant" | "conversion" | "offerteTerminee" | "themeTermine";
 
 // 402 de /api/seance : la séance offerte est déjà faite et aucun Parcours
 // n'est actif (décision de Régis du 27/10/2026, une seule séance offerte).
 const seanceOfferteTerminee = (res: Response) => res.status === 402;
+
+// Thème raconté en entier : le serveur ne renvoie pas de question, mais les
+// thèmes qu'on peut raconter ensuite (16/12/2026).
+type FinTheme = { theme: Theme; suite: Theme[] };
+const finDeTheme = (data: { type?: string } & Partial<FinTheme>): FinTheme | null =>
+  data.type === "theme_termine" && data.theme ? { theme: data.theme, suite: data.suite ?? [] } : null;
 
 // Repli affiché si jamais la question n'a pas pu être récupérée du serveur
 // (erreur réseau au chargement) — le serveur reste la source de vérité :
@@ -445,6 +453,9 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
   // transcription de la phase "question", mais est envoyée à un step API
   // dédié plutôt qu'à "relance" (cf. submitReponse).
   const [etapeSpeciale, setEtapeSpeciale] = useState<"pour_qui" | "prenom" | null>(null);
+  const [themeChoisi, setThemeChoisi] = useState<Theme | null>(null);
+  const [themeDemande, setThemeDemande] = useState<Theme | null>(null);
+  const [finTheme, setFinTheme] = useState<FinTheme | null>(null);
   const [silencePhrase, setSilencePhrase] = useState("");
   const [silenceVisible, setSilenceVisible] = useState(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -546,6 +557,12 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
             }
             if (!startRes.ok) throw new Error();
             const startData = await startRes.json();
+            const fin = finDeTheme(startData);
+            if (fin) {
+              setFinTheme(fin);
+              setPhase("themeTermine");
+              return;
+            }
             const etape = startData.type === "pour_qui" || startData.type === "prenom" ? startData.type : null;
             setEtapeSpeciale(etape);
             setSessionId(startData.session_id);
@@ -717,6 +734,12 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
       });
       if (!res.ok) throw new Error();
       const data = await res.json();
+      const fin = finDeTheme(data);
+      if (fin) {
+        setFinTheme(fin);
+        setPhase("themeTermine");
+        return;
+      }
       const prochaineEtape = data.type === "pour_qui" || data.type === "prenom" ? data.type : null;
       setEtapeSpeciale(prochaineEtape);
       setSessionId(data.session_id);
@@ -748,6 +771,12 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
       }
       if (!res.ok) throw new Error();
       const data = await res.json();
+      const fin = finDeTheme(data);
+      if (fin) {
+        setFinTheme(fin);
+        setPhase("themeTermine");
+        return;
+      }
       setSessionId(data.session_id);
       setQuestion(data.question ?? QUESTION_INITIALE_REPLI);
       setTitreSection(data.titre_section ?? TITRE_SECTION_REPLI);
@@ -765,6 +794,77 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
     } finally {
       setLoading(false);
     }
+  };
+
+  const enregistrerTheme = async (theme: Theme) => {
+    const res = await fetch("/api/compte/theme", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ theme }),
+    });
+    if (!res.ok) throw new Error();
+  };
+
+  // Thème choisi sur une carte de l'accueil, ou dans l'adresse
+  // (« /?theme=amour ») : uniquement pour la séance offerte.
+  useEffect(() => {
+    if (!modeInvite) return;
+    const dansAdresse = new URLSearchParams(window.location.search).get("theme");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lecture unique de l'adresse au chargement
+    if (estTheme(dansAdresse)) setThemeDemande(dansAdresse);
+    const surChoix = (e: Event) => {
+      const t = (e as CustomEvent).detail;
+      if (estTheme(t)) setThemeDemande(t);
+    };
+    window.addEventListener(EVENEMENT_THEME, surChoix);
+    return () => window.removeEventListener(EVENEMENT_THEME, surChoix);
+  }, [modeInvite]);
+
+  const appliquerTheme = async (theme: Theme) => {
+    setError("");
+    try {
+      const { data: { user } } = await createClient().auth.getUser();
+      // Compte existant : son livre est déjà commencé, on ne change pas son
+      // thème d'un simple clic sur l'accueil — il le fait chez lui.
+      if (user && !user.is_anonymous) {
+        window.location.href = "/tableau-de-bord#theme-livre-choix";
+        return;
+      }
+      await enregistrerTheme(theme);
+      setThemeChoisi(theme);
+      // La question affichée n'est remplacée que si rien n'a été répondu, et
+      // seulement si elle n'est pas déjà dans le thème.
+      const dejaDansTheme = question === QUESTION_INITIALE_REPLI && (sectionsDuTheme(theme)?.includes("A") ?? true);
+      if (phase === "question" && !etapeSpeciale && sessionId && !reponse.trim() && !isRecording && !transcribing && !dejaDansTheme) {
+        await passerQuestion();
+      }
+    } catch {
+      setError("Votre choix n'a pas pu être enregistré. Veuillez réessayer.");
+    }
+  };
+
+  // Appliqué une fois la séance chargée (la session anonyme existe alors).
+  useEffect(() => {
+    if (!themeDemande || phase === "chargement" || loading) return;
+    const t = themeDemande;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- demande consommée une seule fois
+    setThemeDemande(null);
+    void appliquerTheme(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- appliquerTheme lit l'état courant au moment de la demande
+  }, [themeDemande, phase, loading]);
+
+  // Fin d'un thème : la personne choisit la suite.
+  const poursuivreAvec = async (theme: Theme) => {
+    setLoading(true);
+    setError("");
+    try {
+      await enregistrerTheme(theme);
+    } catch {
+      setError("Votre choix n'a pas pu être enregistré. Veuillez réessayer.");
+      setLoading(false);
+      return;
+    }
+    await recommencerSeance();
   };
 
   const submitReponse = async () => {
@@ -1081,6 +1181,53 @@ export default function Seance({ modeInvite = false }: { modeInvite?: boolean } 
             >
               Choisir maintenant
             </a>
+          </div>
+        )}
+
+        {/* Thème choisi sur l'accueil : rappelé, et toujours réversible. */}
+        {themeChoisi && themeChoisi !== "vie" && phase === "question" && (
+          <p className="mb-6 text-center font-sans text-base text-encre" role="status">
+            Vous avez choisi&nbsp;: <strong className="font-semibold">{typographierFrancais(THEMES[themeChoisi].libelle)}</strong>.{" "}
+            {etapeSpeciale && "D'abord, une petite question pour faire connaissance. "}
+            <button
+              type="button"
+              onClick={() => setThemeDemande("vie")}
+              disabled={loading}
+              className="text-petrole underline decoration-sauge underline-offset-4 hover:decoration-petrole"
+            >
+              Raconter toute ma vie plutôt
+            </button>
+          </p>
+        )}
+
+        {/* Thème raconté en entier (16/12/2026) : on propose la suite. */}
+        {phase === "themeTermine" && finTheme && (
+          <div className="text-center space-y-7 max-w-xl mx-auto">
+            <h1 className="font-display font-normal text-2xl md:text-3xl text-encre leading-[1.3] text-balance">
+              Vous avez fait le tour de ce chapitre.
+            </h1>
+            <p className="font-serif text-lg text-grege">
+              Il n&apos;y a plus de nouvelle question sur «&nbsp;{typographierFrancais(THEMES[finTheme.theme].libelle)}&nbsp;».
+              Vous pouvez regarder votre livre, ou continuer avec une autre partie de votre vie&nbsp;: elle s&apos;ajoutera
+              au même livre.
+            </p>
+            <div className="flex flex-col gap-3">
+              {finTheme.suite.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => poursuivreAvec(t)}
+                  disabled={loading}
+                  className="min-h-12 rounded-full border border-grege/40 bg-blanc px-6 py-3 font-sans text-base text-encre hover:border-petrole transition-colors disabled:opacity-40"
+                >
+                  {typographierFrancais(THEMES[t].libelle)}
+                </button>
+              ))}
+            </div>
+            <Link href="/mon-livre" className="inline-block bg-encre text-blanc rounded-full font-sans font-medium text-base px-8 py-3 hover:bg-[#3A3632] transition-colors">
+              Voir mon livre →
+            </Link>
+            {error && <p className="font-sans text-sm text-red-700">{error}</p>}
           </div>
         )}
 

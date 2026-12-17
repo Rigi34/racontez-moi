@@ -1,4 +1,4 @@
-// Sélection adaptative dans la banque de 212 questions (chapitre 6, étude
+// Sélection adaptative dans la banque de 326 questions (chapitre 6, étude
 // HÉRITAGE 2026) — remplace la génération 100% dynamique de la question
 // d'ouverture des séances suivantes (décision du 22 juillet 2026). La toute
 // première séance d'un narrateur reste QUESTION_INITIALE (cf. lib/prompts.ts,
@@ -6,7 +6,7 @@
 // partir de la 2e séance, sur toutes les sections.
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { lireTheme, sectionsDuTheme } from "./themes";
+import { lireTheme, sectionsDuTheme, THEMES, type Theme } from "./themes";
 
 // P (lignée/transmission) placée en dernier plutôt que Q (argent/matériel) —
 // correction du 29/07/2026 suite à l'audit des 14 ouvrages de référence :
@@ -61,10 +61,31 @@ export async function questionsDistinctesParSection(
 const NUMEROS_ECARTES = new Set([3]);
 
 // Place, dans l'ordre de la vie, des questions ajoutées en fin de banque
-// (206 à 212) ; les autres suivent leur numéro. 110 (« Qui vous a permis de
-// tenir ? ») ouvre la section I, plus douce que « l'épreuve la plus
-// difficile de votre vie » (décision de Régis, 14/12/2026).
-const PLACE: Record<number, number> = { 110: 105.5, 206: 58.5, 207: 149.5, 208: 147.5, 209: 148.5, 210: 49.5, 211: 48.5, 212: 47.5 };
+// (206 à 212, puis 237 à 326) ; les autres suivent leur numéro. 110 (« Qui
+// vous a permis de tenir ? ») ouvre la section I, plus douce que « l'épreuve
+// la plus difficile de votre vie » (décision de Régis, 14/12/2026) ; 116
+// (« le moment le plus bas ») quitte la fin du thème, refermé par un conseil à
+// quelqu'un d'autre (16/12/2026).
+const PLACE: Record<number, number> = {
+  110: 105.5, 116: 110.5, 206: 58.5, 207: 149.5, 208: 147.5, 209: 148.5, 210: 49.5, 211: 48.5, 212: 47.5,
+  // E. Amour, couple, mariage
+  237: 55.5, 238: 56.1, 239: 58.6, 240: 60.1, 241: 61.1, 242: 61.2, 243: 62.1, 244: 66.1, 245: 66.2, 246: 67.1,
+  // F. Vie professionnelle et vocation
+  247: 69.1, 248: 70.1, 249: 70.2, 250: 73.1, 251: 74.1, 252: 74.2, 253: 79.1, 254: 80.5, 255: 82.1,
+  // I. Épreuves, pertes et résilience
+  256: 105.6, 257: 106.1, 258: 106.2, 259: 107.5, 260: 108.1, 261: 108.2, 262: 108.3, 263: 110.8, 264: 111.1, 265: 112.1, 266: 112.2, 267: 115.1, 268: 117,
+  // R. Un être cher disparu
+  269: 213.1, 270: 214.1, 271: 215.1, 272: 215.2, 273: 216.1, 274: 217.1, 275: 217.2, 276: 218.1, 277: 218.2, 278: 218.3, 279: 221.1, 280: 222.1,
+  // S. L'arrivée d'un enfant
+  281: 226.1, 282: 227.1, 283: 229.1, 284: 230.1, 285: 230.2, 286: 231.1, 287: 232.1, 288: 232.2, 289: 233.1, 290: 233.2, 291: 235.1, 292: 235.2,
+  // 293 à 326 (17/12/2026)
+  293: 57.5, 294: 60.2, 295: 61.3, 296: 61.4, 297: 66.3, 298: 58.7,
+  299: 70.3, 300: 73.2, 301: 73.3, 302: 74.3, 303: 78.5, 304: 80.2,
+  305: 89.1, 306: 89.2, 307: 89.3, 308: 91.5,
+  309: 106.3, 310: 106.4, 311: 108.4, 312: 110.9, 313: 112.3, 314: 115.2,
+  315: 213.2, 316: 215.3, 317: 217.3, 318: 217.4, 319: 218.4, 320: 222.2,
+  321: 225.5, 322: 227.2, 323: 227.3, 324: 231.2, 325: 232.3, 326: 235.3,
+};
 const place = (q: QuestionBanque) => PLACE[q.numero] ?? q.numero;
 
 // Section suivante. Premier tour : on avance dans l'ordre, sans revenir en
@@ -144,6 +165,36 @@ export function questionDansLOrdre(
     if (libre) return libre;
   }
   return null;
+}
+
+// Thème raconté en entier (toutes ses questions déjà proposées) : on ne
+// répète pas, la séance propose un autre thème (16/12/2026). Renvoie les
+// thèmes où il reste des questions, ou null si le thème en cours n'est pas
+// fini (toujours null pour « toute la vie »).
+export function themesApresFin(
+  theme: Theme,
+  banque: { section: string; texte: string }[],
+  parSection: Map<string, Set<string>>
+): Theme[] | null {
+  const reste = (sections: readonly string[]) =>
+    banque.some((q) => sections.includes(q.section) && !parSection.get(q.section)?.has(q.texte));
+  const enCours = sectionsDuTheme(theme);
+  if (!enCours || !banque.length || reste(enCours)) return null;
+  return (Object.keys(THEMES) as Theme[]).filter(
+    (t) => t !== theme && reste(sectionsDuTheme(t) ?? SECTIONS_APRES_OUVERTURE)
+  );
+}
+
+export async function themesProposes(supabase: SupabaseClient, userId: string): Promise<{ theme: Theme; suite: Theme[] } | null> {
+  const theme = await lireTheme(supabase, userId);
+  if (theme === "vie") return null;
+  const [parSection, { data }] = await Promise.all([
+    questionsDistinctesParSection(supabase, userId),
+    supabase.from("banque_questions").select("numero, section, texte"),
+  ]);
+  const banque = (data ?? []).filter((q) => !NUMEROS_ECARTES.has(q.numero));
+  const suite = themesApresFin(theme, banque, parSection);
+  return suite ? { theme, suite } : null;
 }
 
 export async function prochaineQuestionBanque(

@@ -26,7 +26,7 @@ export default function ChoixTheme({ initial }: { initial: Theme }) {
   }
 
   return (
-    <div className="bg-blanc border border-grege rounded-lg p-6 sm:p-8 space-y-3">
+    <div id="theme-livre-choix" className="bg-blanc border border-grege rounded-lg p-6 sm:p-8 space-y-3 scroll-mt-4">
       <label htmlFor="theme-livre" className="block font-sans text-sm font-semibold uppercase tracking-widest text-grege">
         Votre livre raconte
       </label>

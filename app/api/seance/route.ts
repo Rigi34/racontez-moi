@@ -13,7 +13,7 @@ import {
   enregistrerPrenom,
   extrairePrenom,
 } from "@/lib/profil-narrateur";
-import { prochaineQuestionBanque, titreSection, TITRE_SECTION_A } from "@/lib/banque-questions";
+import { prochaineQuestionBanque, themesProposes, titreSection, TITRE_SECTION_A } from "@/lib/banque-questions";
 import { lireTheme, sectionsDuTheme } from "@/lib/themes";
 import { composerFragment, genererResumeSession } from "@/lib/redaction";
 import { MatiereInsuffisante, relanceSure } from "@/lib/garde-fou";
@@ -26,7 +26,7 @@ type TranscriptEntry = { role: string; text: string };
 
 // Question fixe pour la toute première séance d'un narrateur (aucun
 // fragment produit jusqu'ici, thématiquement section A) ; au-delà,
-// sélection adaptative dans la banque de 212 questions (sections B à Q,
+// sélection adaptative dans la banque de questions (sections B à Q,
 // cf. lib/banque-questions.ts) — partagé entre "start" (nouvelle séance) et
 // "passer" (question actuelle abandonnée sans réponse).
 async function choisirQuestionOuverture(supabase: Awaited<ReturnType<typeof createClient>>, userId: string) {
@@ -158,6 +158,13 @@ async function demarrerProchaineEtape(supabase: Awaited<ReturnType<typeof create
       { error: "Votre séance offerte est terminée.", code: SEANCE_OFFERTE_TERMINEE },
       { status: 402 }
     );
+  }
+
+  // Thème raconté en entier : on propose la suite au lieu de répéter.
+  const finTheme = await themesProposes(supabase, userId);
+  if (finTheme) {
+    const progression = await calculerProgression(supabase, userId);
+    return NextResponse.json({ session_id: null, question: null, titre_section: null, progression, type: "theme_termine", ...finTheme });
   }
 
   const { question, sectionOuverture, titreSectionOuverture, estNucleaire, type } = await choisirQuestionOuverture(
