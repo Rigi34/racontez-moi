@@ -10,7 +10,7 @@ import SectionThemes from "./components/SectionThemes";
 import VideoCommentCaMarche from "./components/VideoCommentCaMarche";
 import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
-import { SectionDeLaVoixAuLivre, SectionVotreLivre, VisuelLivre } from "./components/livre/PresentationLivre";
+import { SectionDeLaVoixAuLivre, SectionVotreLivre } from "./components/livre/PresentationLivre";
 import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
 
 export const metadata: Metadata = {
@@ -76,10 +76,12 @@ const objetsMemoire = [
   // scènes que dans la vidéo de présentation. « Le partage » montre le geste,
   // pas le détail du produit, montré en vrai juste avant et juste après.
   {
-    src: "/la-seance-3.webp",
+    // 20/12/2026 : image régénérée (ChatGPT, d'après la précédente, consigne
+    // de Régis) pour une peau naturelle et une image plus nette.
+    src: "/la-seance-4.webp",
     alt: "Femme assise sur le rebord d'une grande fenêtre, souriante, son téléphone à la main",
     caption: "La séance",
-    position: "object-[35%_50%]",
+    position: "object-[30%_50%]",
   },
   {
     src: "/le-partage-3.webp",
@@ -187,9 +189,9 @@ export default function Home() {
       </div>
       <EnTeteSite />
       <section className="relative px-6 pt-6 pb-16 md:pt-20 md:pb-28">
-        <div className="relative max-w-6xl mx-auto w-full lg:grid lg:grid-cols-[1fr_420px] lg:gap-20 items-center">
+        <div className="relative max-w-6xl mx-auto w-full lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 items-center">
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-            <h1 className="font-display font-normal text-[2.15rem] leading-[1.12] md:text-5xl lg:text-6xl md:leading-[1.15] text-encre max-w-3xl mb-6 text-balance">
+            <h1 className="font-display font-normal text-[2.15rem] leading-[1.12] md:text-5xl lg:text-[3.35rem] md:leading-[1.15] text-encre max-w-3xl mb-6 text-balance">
               Votre histoire n&apos;attend pas l&apos;inspiration.
               <br />
               Elle attend un <em className="italic text-ambre-texte">interlocuteur.</em>
@@ -229,24 +231,6 @@ export default function Home() {
                 (option A validée par Régis) — l'offre /offrir n'était visible
                 qu'au menu, aux prix et au pied de page. */}
             <div className="mt-4 flex flex-wrap justify-center lg:justify-start gap-3">
-            <a
-              href="#presentation"
-              className="inline-flex items-center gap-3 rounded-full border border-grege/20 bg-blanc py-2 pl-2 pr-5 text-left text-encre hover:border-grege/40 transition-colors duration-200"
-            >
-              <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-full bg-petrole text-papier text-xs">
-                ▶
-              </span>
-              <span className="flex flex-col leading-tight">
-                <span className="font-sans text-sm font-semibold">Tout commence ici</span>
-                <span className="font-sans text-xs text-grege">La visite guidée, 4&nbsp;minutes</span>
-              </span>
-              <span aria-hidden="true" className="onde-pastille ml-1 flex h-[18px] items-end gap-[3px]">
-                <i />
-                <i />
-                <i />
-                <i />
-              </span>
-            </a>
             <Link
               href="/offrir"
               className="inline-flex items-center gap-3 rounded-full border border-grege/20 bg-blanc py-2 pl-2 pr-5 text-left text-encre hover:border-grege/40 transition-colors duration-200"
@@ -266,29 +250,18 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 04/10/2026 : vrais rendus du moteur (couverture + ouverture de
-              chapitre) à la place de hero-livre.webp, image générée qui
-              montrait un papier crème et une mise en page qui ne sont pas les
-              nôtres. */}
-          <div className="mt-12 lg:mt-0 max-w-[420px] mx-auto w-full">
-            <VisuelLivre />
+          {/* 20/12/2026 : la visite guidée prend la place du livre animé
+              (décision de Régis, après l'essai Impeccable : trop de choix au
+              premier écran). La vidéo montre le livre ; ses vraies pages
+              restent plus bas (« Votre histoire, reliée », avec l'extrait
+              lu). Facultative : pas de lecture automatique, rien n'est
+              chargé avant le clic (preload="none"), sous-titres. */}
+          <div id="presentation" className="mt-12 lg:mt-0 w-full max-w-2xl mx-auto scroll-mt-6">
+            <VideoCommentCaMarche />
           </div>
         </div>
       </section>
 
-      {/* ─── LA VISITE GUIDÉE (vidéo unique, 17/12/2026) ───────────────────────
-          Facultative : elle accompagne le texte, ne le remplace pas. Pas de
-          lecture automatique, rien n'est chargé avant le clic (preload="none"),
-          image d'attente et sous-titres. Fichier servi par le site lui-même
-          (pas de YouTube, donc pas de cookies tiers). */}
-      <section id="presentation" className="relative px-6 pb-16 md:pb-24 scroll-mt-6">
-        <div className="max-w-4xl mx-auto">
-          <p className="font-sans text-center text-encre/70 text-xs tracking-widest uppercase mb-6">
-            Tout commence ici
-          </p>
-          <VideoCommentCaMarche />
-        </div>
-      </section>
       </div>
 
       {/* ─── COMMENT ÇA MARCHE ───────────────────────────────────────── */}
