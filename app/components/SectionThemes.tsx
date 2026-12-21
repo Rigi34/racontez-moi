@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CARTES_THEMES } from "@/lib/cartes-themes";
 import { typographierFrancais } from "@/lib/typst";
 import LienTheme from "./LienTheme";
@@ -68,6 +69,15 @@ export default function SectionThemes() {
         <p className="mt-5 font-sans text-[15px] leading-relaxed text-grege text-center max-w-2xl mx-auto text-balance">
           Un chapitre en appelle souvent un autre&nbsp;: ajoutez-en autant que vous voulez, dans le même livre et
           au même prix. Livre relié à partir de 24 pages.
+        </p>
+        <p className="mt-5 text-center font-serif text-lg text-encre text-balance">
+          Un bébé vient d&apos;arriver&nbsp;?{" "}
+          <Link
+            href="/premiere-annee"
+            className="font-sans text-base font-medium text-petrole underline decoration-sauge underline-offset-4 hover:decoration-petrole"
+          >
+            Imaginez avec nous le livre de sa première année →
+          </Link>
         </p>
       </div>
     </section>

@@ -98,6 +98,9 @@ export const LIMITES_QUOTIDIENNES_ANONYME = {
   // n'avait aucun plafond, alors que ses réponses distinguent code inconnu,
   // déjà utilisé ou remboursé. Même seuil que le certificat par code.
   activation_code: 30,
+  // Avis « Sa première année » : deux envois par personne (réponses, e-mail),
+  // plusieurs personnes possibles derrière la même box.
+  premiere_annee: 20,
 } as const;
 
 export type RouteLimiteeAnonyme = keyof typeof LIMITES_QUOTIDIENNES_ANONYME;
