@@ -13,6 +13,12 @@ export async function GET(req: NextRequest) {
   }
 
   const service = createServiceClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+  // Promesse de /confidentialite : adresses « Sa première année » effacées au
+  // plus tard à douze mois. Un échec ici n'empêche pas la purge des essais.
+  const ilYAUnAn = new Date(Date.now() - 365 * 24 * 3600 * 1000).toISOString();
+  const { error: erreurEmails } = await service.from("premiere_annee_emails").delete().lt("created_at", ilYAUnAn);
+  if (erreurEmails) console.error("Purge des adresses « première année » échouée:", erreurEmails.message);
+
   try {
     const bilan = await purgerEssaisAbandonnes(service);
     console.log("Purge des essais abandonnés :", bilan);

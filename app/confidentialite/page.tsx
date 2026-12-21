@@ -140,6 +140,18 @@ export default function Confidentialite() {
             </p>
 
             <h2 className="font-display font-normal text-2xl text-encre mt-12 mb-4">
+              La page «&nbsp;Sa première année&nbsp;»
+            </h2>
+            <p>
+              Vos trois réponses sont enregistrées sans rien qui permette de savoir
+              qui les a données. Si vous laissez votre adresse e-mail, elle est
+              gardée à part, sans lien avec vos réponses, et sert à un seul
+              message&nbsp;: vous prévenir si ce livre voit le jour. Elle est
+              supprimée après cet envoi, au plus tard au bout de douze mois, ou
+              avant sur simple demande depuis la page Contact.
+            </p>
+
+            <h2 className="font-display font-normal text-2xl text-encre mt-12 mb-4">
               Ce que nous ne faisons jamais
             </h2>
             <p>

@@ -8,6 +8,7 @@ const PAGES_PUBLIQUES = [
   "/fonctionnement",
   "/manifeste",
   "/offrir",
+  "/premiere-annee",
   "/blog",
   "/contact",
   "/confidentialite",
