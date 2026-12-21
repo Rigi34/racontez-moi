@@ -128,6 +128,18 @@ export default function Confidentialite() {
             </p>
 
             <h2 className="font-display font-normal text-2xl text-encre mt-12 mb-4">
+              La mesure des visites
+            </h2>
+            <p>
+              Pour savoir combien de personnes visitent le site et d&apos;où elles
+              viennent, nous utilisons Vercel Web Analytics, l&apos;outil de notre
+              hébergeur. Il fonctionne sans cookie et produit des statistiques
+              anonymes&nbsp;: page vue, site de provenance, zone géographique
+              approximative, type d&apos;appareil et navigateur. Rien de ce que vous
+              racontez ne lui est transmis.
+            </p>
+
+            <h2 className="font-display font-normal text-2xl text-encre mt-12 mb-4">
               Ce que nous ne faisons jamais
             </h2>
             <p>
