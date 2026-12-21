@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Serif_4, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { DUREE_SEANCE } from "@/lib/promesses";
+import MesureAudience from "./components/MesureAudience";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -67,6 +68,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-papier text-encre">
         {children}
+        <MesureAudience />
       </body>
     </html>
   );
