@@ -21,5 +21,9 @@ export const DELAI_LIVRAISON = "Comptez environ dix jours entre la validation et
 // changer les deux ensemble. Pas de prix barré (règle du prix de référence).
 export const PRIX = "99\u00a0€";
 export const OFFRE_LANCEMENT = "Prix de lancement, jusqu'au 31 janvier 2027.";
+// Code de lancement affiché sur l'accueil (22/12/2026, demande de Régis :
+// « façon cadeau, subtilement »). Code Stripe RACONTEZ20, coupon CYR1D8cF
+// (−20 %, se cumule au prix de lancement), actif jusqu'au 31/01/2027 23 h 59.
+export const CODE_LANCEMENT = "RACONTEZ20";
 
 export const majuscule = (texte: string) => texte.charAt(0).toUpperCase() + texte.slice(1);

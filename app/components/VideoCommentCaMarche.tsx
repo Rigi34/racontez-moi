@@ -90,7 +90,7 @@ export default function VideoCommentCaMarche() {
         </div>
       </nav>
       <p className="mt-4 font-sans text-[11px] text-grege">
-        Voix de synthèse (Victoria) · Musique&nbsp;: «&nbsp;Sweet September&nbsp;», Arulo (Mixkit) · Images
+        Voix&nbsp;: Victoria · Musique&nbsp;: «&nbsp;Sweet September&nbsp;», Arulo (Mixkit) · Images
         d&apos;ambiance&nbsp;: Pexels · Écrans d&apos;un compte de démonstration
       </p>
     </div>
