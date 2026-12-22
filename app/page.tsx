@@ -8,10 +8,10 @@ import BarreCTAMobile from "./components/BarreCTAMobile";
 import EmplacementPreuve, { AFFICHER_EMPLACEMENTS } from "./components/EmplacementPreuve";
 import SectionThemes from "./components/SectionThemes";
 import VideoCommentCaMarche from "./components/VideoCommentCaMarche";
-import { OrnementFetes, PhraseFetes } from "./components/TouchesFetes";
+import { OrnementFetes, PhraseFetes, EtiquetteCode } from "./components/TouchesFetes";
 import { ChangementAvis, ListeCompris } from "./components/OffreParcours";
 import { SectionDeLaVoixAuLivre, SectionVotreLivre } from "./components/livre/PresentationLivre";
-import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX, OFFRE_LANCEMENT } from "@/lib/promesses";
+import { DUREE_SEANCE, DUREE_SEANCE_MAX, RYTHME_SEANCES, DUREE_PARCOURS, IMPRESSION_LIBRE, majuscule, PRIX, OFFRE_LANCEMENT, CODE_LANCEMENT } from "@/lib/promesses";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -440,6 +440,7 @@ export default function Home() {
             <PhraseFetes texte="Autour de la table des fêtes, les histoires reviennent." className="text-lg text-ambre-doux mb-6" />
             <p className="font-display text-6xl md:text-7xl font-normal">{PRIX}</p>
             <p className="font-sans text-sm uppercase tracking-widest text-ambre mt-3">{OFFRE_LANCEMENT}</p>
+            <EtiquetteCode code={CODE_LANCEMENT} className="mt-4" />
             <p className="font-display text-xl md:text-2xl mt-4 text-balance">
               Votre parcours Racontez-moi, de la première conversation à votre livre.
             </p>

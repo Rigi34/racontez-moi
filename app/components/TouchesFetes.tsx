@@ -21,3 +21,19 @@ export function OrnementFetes({ className = "" }: { className?: string }) {
 export function PhraseFetes({ texte, className = "" }: { texte: string; className?: string }) {
   return <p className={`font-serif italic ${className}`}>{texte}</p>;
 }
+
+// Étiquette cadeau du code de lancement (22/12/2026) : discrète, sous le prix.
+export function EtiquetteCode({ code, className = "" }: { code: string; className?: string }) {
+  return (
+    <p className={`inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-ambre/40 px-4 py-1.5 font-sans text-sm text-papier/85 ${className}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="text-ambre" aria-hidden="true">
+        <rect x="3" y="9" width="18" height="12" rx="1.5" />
+        <path d="M2 9h20M12 9v12M12 9c-1.5-3-5-4-5-1.5S10 9 12 9zM12 9c1.5-3 5-4 5-1.5S14 9 12 9z" />
+      </svg>
+      <span>Un petit cadeau en plus&nbsp;:</span>
+      <span>
+        <strong className="font-medium tracking-wider text-papier">{code}</strong>, −20&nbsp;% au paiement
+      </span>
+    </p>
+  );
+}
