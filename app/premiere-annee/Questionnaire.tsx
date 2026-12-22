@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MERCIS, QUESTIONS_PREMIERE_ANNEE, REPONSE_NON } from "@/lib/premiere-annee";
+import { MERCIS, QUESTIONS_PREMIERE_ANNEE } from "@/lib/premiere-annee";
 import { typographierFrancais } from "@/lib/typst";
 
 const envoyer = (corps: object) =>
@@ -84,8 +84,7 @@ export default function Questionnaire() {
           <h2 ref={titre} tabIndex={-1} className={classeTitre}>
             {typographierFrancais(MERCIS[reponses[2]])}
           </h2>
-          {reponses[2] !== REPONSE_NON &&
-            (etat === "merci" ? (
+          {etat === "merci" ? (
               <p role="status" className="font-serif text-lg leading-[1.7] text-encre">
                 Merci, votre adresse est bien gardée. À bientôt&nbsp;!
               </p>
@@ -126,7 +125,7 @@ export default function Questionnaire() {
                   </Link>
                 </p>
               </form>
-            ))}
+            )}
         </>
       )}
     </div>
