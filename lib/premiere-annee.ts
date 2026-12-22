@@ -16,23 +16,23 @@ export const QUESTIONS_PREMIERE_ANNEE = [
     choix: ["Ses premières fois", "Sa voix, et la nôtre", "Les petits riens de tous les jours", "Ce qu'on ressentait, nous"],
   },
   {
-    titre: "Une minute par semaine, à voix haute. Vous le feriez ?",
+    // Libellés changés le 22/12/2026, avant toute réponse en production :
+    // « une minute par semaine » était trop court pour raconter (Régis).
+    titre: "Raconter, à voix haute, quand vous avez un moment. Ça vous irait plutôt…",
     choix: [
-      "Oui, sans hésiter",
-      "Oui, si on me le rappelle",
-      "Pas sûr de tenir toute l'année",
-      "Non, ce n'est pas pour moi",
+      "Une fois par semaine, avec un rappel",
+      "Une ou deux fois par mois",
+      "Quand j'en ai envie, sans rappel",
+      "Je ne sais pas si j'aurais le temps",
     ],
   },
 ] as const;
 
-export const REPONSE_NON = 3;
-
 export const MERCIS = [
-  "Alors on a hâte de le faire avec vous.",
-  "C'est noté : une question par semaine, au bon moment.",
-  "Merci de votre franchise. Même quelques semaines racontées, c'est déjà beaucoup.",
-  "Merci de nous l'avoir dit, ça nous aide vraiment.",
+  "C'est noté : un petit rendez-vous chaque semaine.",
+  "C'est noté : de temps en temps, sans pression.",
+  "C'est noté : jamais de rappel, jamais de retard.",
+  "Merci de votre franchise. Même quelques souvenirs racontés, c'est déjà beaucoup.",
 ] as const;
 
 export type EnvoiPremiereAnnee =

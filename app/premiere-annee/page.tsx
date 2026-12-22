@@ -7,7 +7,7 @@ import Questionnaire from "./Questionnaire";
 export const metadata: Metadata = {
   title: "Sa première année — Racontez-moi",
   description:
-    "Une minute par semaine, à voix haute, et la première année de votre bébé devient un livre. Une idée à imaginer avec vous.",
+    "Vous racontez à voix haute, une question après l'autre, et la première année de votre bébé devient un livre. Une idée à imaginer avec vous.",
   alternates: { canonical: "/premiere-annee" },
 };
 
@@ -38,10 +38,13 @@ export default function PremiereAnnee() {
             Son premier sourire, <em className="italic text-ambre-texte">c&apos;était quel jour&nbsp;?</em>
           </h1>
           <div className="space-y-4 font-serif text-lg leading-[1.75] text-encre">
-            <p>Aujourd&apos;hui, vous le savez par cœur. Et dans dix ans&nbsp;?</p>
             <p>
-              Une minute par semaine, vous racontez à voix haute. À son premier anniversaire, sa première année devient
-              un livre.
+              Aujourd&apos;hui, vous le savez par cœur. Et dans dix ans&nbsp;? Lui ne s&apos;en souviendra pas&nbsp;: personne
+              ne garde de souvenir de sa toute première année.
+            </p>
+            <p>
+              Alors vous racontez, à voix haute, quand vous avez un moment. Une question, puis une autre, qui part de ce
+              que vous venez de dire. À son premier anniversaire, sa première année devient un livre.
             </p>
             <p>
               Ce livre n&apos;existe pas encore.{" "}
